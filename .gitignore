@@ -1,0 +1,43 @@
+# ====================================================
+#  .gitignore chuan cho .NET / C# / Visual Studio
+#  Cach dung: trong folder project (sau git init), go:
+#     cp ~/Documents/gitignore.txt .gitignore
+#  Lam NGAY SAU "git init", TRUOC "git add".
+# ====================================================
+
+# --- Visual Studio (file noi bo) ---
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# --- Ket qua build (file tu sinh) ---
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+
+# --- .NET / NuGet ---
+*.dll
+*.exe
+*.pdb
+*.cache
+project.lock.json
+*.nupkg
+packages/
+
+# --- Rider / VS Code (neu dung) ---
+.idea/
+.vscode/
+
+# --- He dieu hanh ---
+Thumbs.db
+.DS_Store
+
+# --- Log / tam ---
+*.log
+*.tmp
