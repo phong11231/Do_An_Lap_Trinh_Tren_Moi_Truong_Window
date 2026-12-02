@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
 {
-    public partial class Form_Quan_Ly_Khu_Vục : Form
+    public partial class Form_Quan_Ly_Khu_Vuc : Form
     {
-        public Form_Quan_Ly_Khu_Vục()
+        public Form_Quan_Ly_Khu_Vuc()
         {
             InitializeComponent();
         }

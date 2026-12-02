@@ -14,5 +14,7 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
         {
             InitializeComponent();
         }
+
+    
     }
 }

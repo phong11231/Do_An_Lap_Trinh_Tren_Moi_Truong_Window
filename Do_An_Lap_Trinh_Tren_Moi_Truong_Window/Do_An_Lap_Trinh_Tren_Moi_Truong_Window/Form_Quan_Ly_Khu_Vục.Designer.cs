@@ -1,6 +1,6 @@
 ﻿namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
 {
-    partial class Form_Quan_Ly_Khu_Vục
+    partial class Form_Quan_Ly_Khu_Vuc
     {
         /// <summary>
         /// Required designer variable.

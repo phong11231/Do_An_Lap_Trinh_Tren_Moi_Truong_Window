@@ -56,7 +56,6 @@
             Tile_View.Size = new Size(845, 70);
             Tile_View.TabIndex = 0;
             Tile_View.Text = "Quản Lý Khách Sạn";
-            Tile_View.Click += Tile_View_Click;
             // 
             // btt_Quan_Ly_Khach_Hang
             // 
@@ -67,6 +66,7 @@
             btt_Quan_Ly_Khach_Hang.TabIndex = 1;
             btt_Quan_Ly_Khach_Hang.Text = "Quản Lý Khách Hàng";
             btt_Quan_Ly_Khach_Hang.UseVisualStyleBackColor = true;
+            btt_Quan_Ly_Khach_Hang.Click += btt_Quan_Ly_Khach_Hang_Click;
             // 
             // btt_Tao_Phieu_Dat_Phong
             // 
@@ -77,6 +77,7 @@
             btt_Tao_Phieu_Dat_Phong.TabIndex = 2;
             btt_Tao_Phieu_Dat_Phong.Text = "Tạo Phiếu Đặt Phòng";
             btt_Tao_Phieu_Dat_Phong.UseVisualStyleBackColor = true;
+            btt_Tao_Phieu_Dat_Phong.Click += btt_Tao_Phieu_Dat_Phong_Click;
             // 
             // btt_Tao_Phieu_Su_Dung_Dich_Vu
             // 
@@ -87,7 +88,7 @@
             btt_Tao_Phieu_Su_Dung_Dich_Vu.TabIndex = 3;
             btt_Tao_Phieu_Su_Dung_Dich_Vu.Text = "Tạo Phiếu Sử Dụng Dịch Vụ";
             btt_Tao_Phieu_Su_Dung_Dich_Vu.UseVisualStyleBackColor = true;
-            btt_Tao_Phieu_Su_Dung_Dich_Vu.Click += btt__Click;
+            btt_Tao_Phieu_Su_Dung_Dich_Vu.Click += btt_Tao_Phieu_Su_Dung_Dich_Vu_Click;
             // 
             // btt_Tao_Phieu_Lap_
             // 
@@ -98,6 +99,7 @@
             btt_Tao_Phieu_Lap_.TabIndex = 4;
             btt_Tao_Phieu_Lap_.Text = "Tạo Phiếu Lắp Đặt";
             btt_Tao_Phieu_Lap_.UseVisualStyleBackColor = true;
+            btt_Tao_Phieu_Lap_.Click += btt_Tao_Phieu_Lap__Click;
             // 
             // btt_Tao_Phieu_Den_Bu
             // 
@@ -108,6 +110,7 @@
             btt_Tao_Phieu_Den_Bu.TabIndex = 6;
             btt_Tao_Phieu_Den_Bu.Text = "Tạo Phiếu Đền Bù";
             btt_Tao_Phieu_Den_Bu.UseVisualStyleBackColor = true;
+            btt_Tao_Phieu_Den_Bu.Click += btt_Tao_Phieu_Den_Bu_Click;
             // 
             // btt_Tao_Hoa_Don
             // 
@@ -118,6 +121,7 @@
             btt_Tao_Hoa_Don.TabIndex = 7;
             btt_Tao_Hoa_Don.Text = "Tạo Hóa Đơn";
             btt_Tao_Hoa_Don.UseVisualStyleBackColor = true;
+            btt_Tao_Hoa_Don.Click += btt_Tao_Hoa_Don_Click;
             // 
             // btt_Quan_Ly_Tien_Nghi
             // 
@@ -128,6 +132,7 @@
             btt_Quan_Ly_Tien_Nghi.TabIndex = 8;
             btt_Quan_Ly_Tien_Nghi.Text = "Quản Lý Tiện Nghi";
             btt_Quan_Ly_Tien_Nghi.UseVisualStyleBackColor = true;
+            btt_Quan_Ly_Tien_Nghi.Click += btt_Quan_Ly_Tien_Nghi_Click;
             // 
             // btt_Quan_Ly_Phong
             // 
@@ -138,6 +143,7 @@
             btt_Quan_Ly_Phong.TabIndex = 9;
             btt_Quan_Ly_Phong.Text = "Quản Lý Phòng";
             btt_Quan_Ly_Phong.UseVisualStyleBackColor = true;
+            btt_Quan_Ly_Phong.Click += btt_Quan_Ly_Phong_Click;
             // 
             // btt_Quan_Ly_Hoa_Don
             // 
@@ -148,6 +154,7 @@
             btt_Quan_Ly_Hoa_Don.TabIndex = 10;
             btt_Quan_Ly_Hoa_Don.Text = "Quản Lý Hóa Đơn";
             btt_Quan_Ly_Hoa_Don.UseVisualStyleBackColor = true;
+            btt_Quan_Ly_Hoa_Don.Click += btt_Quan_Ly_Hoa_Don_Click;
             // 
             // btt_Quan_Ly_Dich_Vu
             // 
@@ -158,6 +165,7 @@
             btt_Quan_Ly_Dich_Vu.TabIndex = 11;
             btt_Quan_Ly_Dich_Vu.Text = "Quản Lý Dịch  Vụ";
             btt_Quan_Ly_Dich_Vu.UseVisualStyleBackColor = true;
+            btt_Quan_Ly_Dich_Vu.Click += btt_Quan_Ly_Dich_Vu_Click;
             // 
             // btt_Quan_Ly_Phieu_Den_Bu
             // 
@@ -168,6 +176,7 @@
             btt_Quan_Ly_Phieu_Den_Bu.TabIndex = 12;
             btt_Quan_Ly_Phieu_Den_Bu.Text = "Quản Lý Phiếu Đền Bù";
             btt_Quan_Ly_Phieu_Den_Bu.UseVisualStyleBackColor = true;
+            btt_Quan_Ly_Phieu_Den_Bu.Click += btt_Quan_Ly_Phieu_Den_Bu_Click;
             // 
             // btt_Quan_Ly_Phieu_Lap_Dat
             // 
@@ -178,6 +187,7 @@
             btt_Quan_Ly_Phieu_Lap_Dat.TabIndex = 13;
             btt_Quan_Ly_Phieu_Lap_Dat.Text = "Quản Lý Phiếu Lắp Đặt";
             btt_Quan_Ly_Phieu_Lap_Dat.UseVisualStyleBackColor = true;
+            btt_Quan_Ly_Phieu_Lap_Dat.Click += btt_Quan_Ly_Phieu_Lap_Dat_Click;
             // 
             // btt_Quan_Ly_Phieu_Dat_Phong
             // 
@@ -188,6 +198,7 @@
             btt_Quan_Ly_Phieu_Dat_Phong.TabIndex = 14;
             btt_Quan_Ly_Phieu_Dat_Phong.Text = "Quản Lý Phiếu Đặt Phòng";
             btt_Quan_Ly_Phieu_Dat_Phong.UseVisualStyleBackColor = true;
+            btt_Quan_Ly_Phieu_Dat_Phong.Click += btt_Quan_Ly_Phieu_Dat_Phong_Click;
             // 
             // btt_Quan_Ly_Nhan_Vien
             // 
@@ -198,6 +209,7 @@
             btt_Quan_Ly_Nhan_Vien.TabIndex = 15;
             btt_Quan_Ly_Nhan_Vien.Text = "Quản Lý Nhân Viên";
             btt_Quan_Ly_Nhan_Vien.UseVisualStyleBackColor = true;
+            btt_Quan_Ly_Nhan_Vien.Click += btt_Quan_Ly_Nhan_Vien_Click;
             // 
             // btt_Thong_Ke
             // 
@@ -208,6 +220,7 @@
             btt_Thong_Ke.TabIndex = 16;
             btt_Thong_Ke.Text = "Thống Kê";
             btt_Thong_Ke.UseVisualStyleBackColor = true;
+            btt_Thong_Ke.Click += btt_Thong_Ke_Click;
             // 
             // btt_Quan_Ly_Khu_Vuc
             // 
@@ -218,6 +231,7 @@
             btt_Quan_Ly_Khu_Vuc.TabIndex = 17;
             btt_Quan_Ly_Khu_Vuc.Text = "Quản Lý Khu Vực";
             btt_Quan_Ly_Khu_Vuc.UseVisualStyleBackColor = true;
+            btt_Quan_Ly_Khu_Vuc.Click += btt_Quan_Ly_Khu_Vuc_Click;
             // 
             // Form1
             // 
