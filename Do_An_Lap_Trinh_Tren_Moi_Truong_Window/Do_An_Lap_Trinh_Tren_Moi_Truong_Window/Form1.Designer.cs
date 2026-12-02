@@ -28,12 +28,33 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            Tile_View = new Label();
+            SuspendLayout();
+            // 
+            // Tile_View
+            // 
+            Tile_View.AutoSize = true;
+            Tile_View.Font = new Font("Engravers MT", 36F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Tile_View.Location = new Point(28, 9);
+            Tile_View.Name = "Tile_View";
+            Tile_View.Size = new Size(845, 70);
+            Tile_View.TabIndex = 0;
+            Tile_View.Text = "Quản Lý Khách Sạn";
+            // 
+            // Form1
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(885, 588);
+            Controls.Add(Tile_View);
+            Name = "Form1";
             Text = "Form1";
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private Label Tile_View;
     }
 }
