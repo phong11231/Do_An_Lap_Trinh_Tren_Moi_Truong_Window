@@ -199,6 +199,8 @@ public partial class Quan_Ly_Khach_SanContext : DbContext
             entity.Property(e => e.CCCD).HasMaxLength(50);
             entity.Property(e => e.Chuc_Vu).HasMaxLength(50);
             entity.Property(e => e.Ten_Nhan_Vien).HasMaxLength(50);
+            entity.Property(e => e.So_Dien_Thoai_Nhan_Vien).HasMaxLength(50);
+            entity.Property(e => e.Gioi_Tinh_Nhan_Vien).HasMaxLength(50);
         });
 
         modelBuilder.Entity<Phieu_Dat_Phong>(entity =>
