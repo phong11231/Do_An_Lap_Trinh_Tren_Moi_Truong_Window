@@ -101,9 +101,11 @@
             // 
             // Text_Tien_Coc
             // 
+            Text_Tien_Coc.CausesValidation = false;
             Text_Tien_Coc.Location = new Point(40, 450);
             Text_Tien_Coc.Multiline = true;
             Text_Tien_Coc.Name = "Text_Tien_Coc";
+            Text_Tien_Coc.ReadOnly = true;
             Text_Tien_Coc.Size = new Size(388, 38);
             Text_Tien_Coc.TabIndex = 4;
             // 

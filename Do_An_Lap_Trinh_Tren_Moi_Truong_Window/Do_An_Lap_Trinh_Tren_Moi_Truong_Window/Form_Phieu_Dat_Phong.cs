@@ -25,7 +25,7 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
             using (var db = new Quan_Ly_Khach_SanContext())
             {
                 foreach (var loai_phong in db.Phongs.Select(s => s.Loai_Phong).Distinct().ToList())
-                    combo_box_Loai_Phong.Items.Add(loai_phong);
+                    combo_box_Loai_Phong.Items.Add( loai_phong);
                 foreach (var so_phong in db.Phongs.Select(s => s.Ma_Phong).Distinct().ToList())
                     combo_box_So_Phong.Items.Add(so_phong);
             }
@@ -213,12 +213,12 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
                         Gia_Phong = p.Don_Gia_Theo_Ngay ?? 0
                     });
                     p.Trang_Thai = "Đã đặt";
-                    db.SaveChanges();
                     //==================================================
                     
 
                 }
                 
+                db.SaveChanges();
             }
             MessageBox.Show("Đặt phòng thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             list_ma_phong.Clear();

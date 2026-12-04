@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Do_An_Lap_Trinh_Tren_Moi_Truong_Window.Models;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,11 +16,16 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
             InitializeComponent();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+   
+
+        private void TREN_LOP_Load(object sender, EventArgs e)
         {
-            double so = double.Parse(textBox1.Text);   
-            double ketqua = so * so;                   
-            label1.Text = ketqua.ToString();           
+            combo_box_chuyen_nghanh.Text = "QTKD";
+            using (var db = new Quan_Ly_Khach_SanContext())
+            {
+                var list = db.Khach_Hangs.ToList();
+                date_tren_lop.DataSource = list;
+            }
         }
     }
 }

@@ -28,10 +28,17 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "Form_Quan_Ly_Phieu_Lap_Dat";
+            SuspendLayout();
+            // 
+            // Form_Quan_Ly_Phieu_Lap_Dat
+            // 
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(1367, 683);
+            Name = "Form_Quan_Ly_Phieu_Lap_Dat";
+            Text = "Form_Quan_Ly_Phieu_Lap_Dat";
+            Load += Form_Quan_Ly_Phieu_Lap_Dat_Load;
+            ResumeLayout(false);
         }
 
         #endregion
