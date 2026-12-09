@@ -1,0 +1,159 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Truy Vấn QLBANHANG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: sticky search header + single column of query cards; code-editor neutrals with a teal accent */
+  :root{
+    --bg:#f3f4f2; --surface:#ffffff; --code-bg:#f6f8f7;
+    --fg:#1b2420; --muted:#5f6b64; --border:#dde2de;
+    --accent:#0f9d8f; --accent-ink:#0a6b61; --badge:#e7f3f1;
+    --kw:#0a6b61; --shadow:0 1px 2px rgba(20,40,34,.06),0 4px 16px rgba(20,40,34,.05);
+    --sans:'Inter',system-ui,sans-serif; --disp:'Space Grotesk','Inter',sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,'Cascadia Code',monospace;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+    --bg:#10140f; --surface:#1a1f1a; --code-bg:#121712;
+    --fg:#e6ebe4; --muted:#9aa89f; --border:#2b332b;
+    --accent:#2fd4bf; --accent-ink:#7fe9db; --badge:#19332e;
+    --kw:#5fe3d0; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }}
+  :root[data-theme="dark"]{
+    --bg:#10140f; --surface:#1a1f1a; --code-bg:#121712;
+    --fg:#e6ebe4; --muted:#9aa89f; --border:#2b332b;
+    --accent:#2fd4bf; --accent-ink:#7fe9db; --badge:#19332e;
+    --kw:#5fe3d0; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.5;margin:0}
+  .wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+  .head-in{padding-block:18px 14px}
+  h1{font-family:var(--disp);font-weight:700;font-size:1.5rem;margin:0;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:.9rem;margin:3px 0 14px}
+  .search{position:relative}
+  .search input{width:100%;font-family:var(--sans);font-size:1rem;color:var(--fg);background:var(--surface);
+    border:1.5px solid var(--border);border-radius:12px;padding:12px 14px 12px 42px;outline:none}
+  .search input:focus{border-color:var(--accent)}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+  .count{color:var(--muted);font-size:.8rem;margin:8px 2px 0;font-variant-numeric:tabular-nums}
+  main{padding-block:16px 40px;display:flex;flex-direction:column;gap:14px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .q{display:flex;align-items:flex-start;gap:12px;padding:14px 16px 12px}
+  .num{flex:none;width:30px;height:30px;border-radius:9px;background:var(--badge);color:var(--accent-ink);
+    font-family:var(--disp);font-weight:700;font-size:.9rem;display:grid;place-items:center}
+  .qtext{font-size:.96rem;font-weight:500;min-width:0;padding-top:3px}
+  .codewrap{position:relative;border-top:1px solid var(--border);background:var(--code-bg)}
+  pre{margin:0;overflow-x:auto;padding:14px 16px;font-family:var(--mono);font-size:.82rem;line-height:1.6;color:var(--fg)}
+  pre .kw{color:var(--kw);font-weight:500}
+  .copy{position:absolute;top:10px;right:10px;display:inline-flex;align-items:center;gap:6px;
+    font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--accent-ink);background:var(--surface);
+    border:1px solid var(--border);border-radius:9px;padding:6px 11px;cursor:pointer;transition:background .15s}
+  .copy:hover{border-color:var(--accent)}
+  .copy.ok{color:#fff;background:var(--accent);border-color:var(--accent)}
+  .copy svg{width:14px;height:14px}
+  .empty{text-align:center;color:var(--muted);padding:40px 0;font-size:.95rem}
+  @media (max-width:430px){h1{font-size:1.3rem}.qtext{font-size:.9rem}}
+</style>
+
+<header class="top">
+  <div class="wrap head-in">
+    <h1>Truy vấn QLBANHANG</h1>
+    <p class="sub">30 câu SQL · gõ tìm rồi bấm Copy để chép cú pháp</p>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="text" placeholder="Tìm: tân bình, group by, lớn nhất, join…" autocomplete="off" aria-label="Tìm câu truy vấn">
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+</header>
+
+<main class="wrap" id="list"></main>
+
+<script>
+const DATA = [
+  {n:1,q:'Khách hàng có địa chỉ "Tân Bình" (mã, tên, địa chỉ, điện thoại, email)',sql:`SELECT MAKH, TENKH, DIACHI, DT, EMAIL\nFROM KHACHHANG\nWHERE DIACHI = N'Tân Bình';`},
+  {n:2,q:'Khách hàng chưa có số điện thoại (mã, tên, địa chỉ, email)',sql:`SELECT MAKH, TENKH, DIACHI, EMAIL\nFROM KHACHHANG\nWHERE DT IS NULL;`},
+  {n:3,q:'Khách hàng chưa có số điện thoại và chưa có email (mã, tên, địa chỉ)',sql:`SELECT MAKH, TENKH, DIACHI\nFROM KHACHHANG\nWHERE DT IS NULL AND EMAIL IS NULL;`},
+  {n:4,q:'Khách hàng đã có số điện thoại và email (mã, tên, địa chỉ, điện thoại, email)',sql:`SELECT MAKH, TENKH, DIACHI, DT, EMAIL\nFROM KHACHHANG\nWHERE DT IS NOT NULL AND EMAIL IS NOT NULL;`},
+  {n:5,q:'Vật tư có đơn vị tính "Cái" (mã, tên, giá mua)',sql:`SELECT MAVT, TENVT, GIAMUA\nFROM VATTU\nWHERE DVT = N'Cái';`},
+  {n:6,q:'Vật tư có giá mua trên 25000',sql:`SELECT MAVT, TENVT, DVT, GIAMUA\nFROM VATTU\nWHERE GIAMUA > 25000;`},
+  {n:7,q:'Vật tư là "Gạch"',sql:`SELECT MAVT, TENVT, DVT, GIAMUA\nFROM VATTU\nWHERE TENVT = N'Gạch';`},
+  {n:8,q:'Vật tư có giá mua từ 20000 đến 40000',sql:`SELECT MAVT, TENVT, DVT, GIAMUA\nFROM VATTU\nWHERE GIAMUA > 20000 AND GIAMUA < 40000;`},
+  {n:9,q:'Hóa đơn + tên khách (mã HĐ, ngày lập, tên, địa chỉ, điện thoại)',sql:`SELECT HD.MAHD, HD.NGAY, KH.TENKH, KH.DIACHI, KH.DT\nFROM HOADON HD\nJOIN KHACHHANG KH ON HD.MAKH = KH.MAKH;`},
+  {n:10,q:'Hóa đơn + tên khách của ngày 25/5/2010',sql:`SELECT HD.MAHD, KH.TENKH, KH.DIACHI, KH.DT\nFROM HOADON HD\nJOIN KHACHHANG KH ON HD.MAKH = KH.MAKH\nWHERE HD.NGAY = '2010-05-25';`},
+  {n:11,q:'Hóa đơn + tên khách trong tháng 6/2010',sql:`SELECT HD.MAHD, HD.NGAY, KH.TENKH, KH.DIACHI, KH.DT\nFROM HOADON HD\nJOIN KHACHHANG KH ON HD.MAKH = KH.MAKH\nWHERE MONTH(HD.NGAY) = 6 AND YEAR(HD.NGAY) = 2010;`},
+  {n:12,q:'Khách hàng đã mua hàng trong tháng 6/2010',sql:`SELECT DISTINCT KH.TENKH, KH.DIACHI, KH.DT\nFROM KHACHHANG KH\nJOIN HOADON HD ON KH.MAKH = HD.MAKH\nWHERE MONTH(HD.NGAY) = 6 AND YEAR(HD.NGAY) = 2010;`},
+  {n:13,q:'Khách hàng không mua hàng trong tháng 6/2010',sql:`SELECT TENKH, DIACHI, DT\nFROM KHACHHANG\nWHERE MAKH NOT IN (\n    SELECT MAKH FROM HOADON\n    WHERE MONTH(NGAY) = 6 AND YEAR(NGAY) = 2010\n);`},
+  {n:14,q:'Chi tiết hóa đơn + trị giá mua, trị giá bán',sql:`SELECT CT.MAHD, CT.MAVT, VT.TENVT, VT.DVT, CT.GIABAN, VT.GIAMUA, CT.SL,\n       VT.GIAMUA * CT.SL AS TriGiaMua,\n       CT.GIABAN * CT.SL AS TriGiaBan\nFROM CTHD CT\nJOIN VATTU VT ON CT.MAVT = VT.MAVT;`},
+  {n:15,q:'Chi tiết hóa đơn có giá bán lớn hơn hoặc bằng giá mua',sql:`SELECT CT.MAHD, CT.MAVT, VT.TENVT, VT.DVT, CT.GIABAN, VT.GIAMUA, CT.SL,\n       VT.GIAMUA * CT.SL AS TriGiaMua,\n       CT.GIABAN * CT.SL AS TriGiaBan\nFROM CTHD CT\nJOIN VATTU VT ON CT.MAVT = VT.MAVT\nWHERE CT.GIABAN >= VT.GIAMUA;`},
+  {n:16,q:'Chi tiết + cột khuyến mãi 10% cho dòng có số lượng lớn hơn 100',sql:`SELECT CT.MAHD, CT.MAVT, VT.TENVT, VT.DVT, CT.GIABAN, VT.GIAMUA, CT.SL,\n       VT.GIAMUA * CT.SL AS TriGiaMua,\n       CT.GIABAN * CT.SL AS TriGiaBan,\n       CASE WHEN CT.SL > 100 THEN CT.GIABAN * CT.SL * 0.1 ELSE 0 END AS KhuyenMai\nFROM CTHD CT\nJOIN VATTU VT ON CT.MAVT = VT.MAVT;`},
+  {n:17,q:'Mặt hàng chưa bán được (không nằm trong chi tiết hóa đơn)',sql:`SELECT MAVT, TENVT, DVT, GIAMUA\nFROM VATTU\nWHERE MAVT NOT IN (SELECT MAVT FROM CTHD);`},
+  {n:18,q:'Bảng tổng hợp hóa đơn + khách + vật tư (JOIN 4 bảng)',sql:`SELECT HD.MAHD, HD.NGAY, KH.TENKH, KH.DIACHI, KH.DT,\n       VT.TENVT, VT.DVT, VT.GIAMUA, CT.GIABAN, CT.SL,\n       VT.GIAMUA * CT.SL AS TriGiaMua,\n       CT.GIABAN * CT.SL AS TriGiaBan\nFROM HOADON HD\nJOIN KHACHHANG KH ON HD.MAKH = KH.MAKH\nJOIN CTHD CT ON HD.MAHD = CT.MAHD\nJOIN VATTU VT ON CT.MAVT = VT.MAVT;`},
+  {n:19,q:'Bảng tổng hợp tháng 5/2010',sql:`SELECT HD.MAHD, HD.NGAY, KH.TENKH, KH.DIACHI, KH.DT,\n       VT.TENVT, VT.DVT, VT.GIAMUA, CT.GIABAN, CT.SL,\n       VT.GIAMUA * CT.SL AS TriGiaMua,\n       CT.GIABAN * CT.SL AS TriGiaBan\nFROM HOADON HD\nJOIN KHACHHANG KH ON HD.MAKH = KH.MAKH\nJOIN CTHD CT ON HD.MAHD = CT.MAHD\nJOIN VATTU VT ON CT.MAVT = VT.MAVT\nWHERE MONTH(HD.NGAY) = 5 AND YEAR(HD.NGAY) = 2010;`},
+  {n:20,q:'Bảng tổng hợp quý 1/2010 (tháng 1 đến 3)',sql:`SELECT HD.MAHD, HD.NGAY, KH.TENKH, KH.DIACHI, KH.DT,\n       VT.TENVT, VT.DVT, VT.GIAMUA, CT.GIABAN, CT.SL,\n       VT.GIAMUA * CT.SL AS TriGiaMua,\n       CT.GIABAN * CT.SL AS TriGiaBan\nFROM HOADON HD\nJOIN KHACHHANG KH ON HD.MAKH = KH.MAKH\nJOIN CTHD CT ON HD.MAHD = CT.MAHD\nJOIN VATTU VT ON CT.MAVT = VT.MAVT\nWHERE HD.NGAY BETWEEN '2010-01-01' AND '2010-03-31';`},
+  {n:21,q:'Danh sách hóa đơn + tổng trị giá (GROUP BY + SUM)',sql:`SELECT HD.MAHD, HD.NGAY, KH.TENKH, KH.DIACHI,\n       SUM(CT.GIABAN * CT.SL) AS TongTriGia\nFROM HOADON HD\nJOIN KHACHHANG KH ON HD.MAKH = KH.MAKH\nJOIN CTHD CT ON HD.MAHD = CT.MAHD\nGROUP BY HD.MAHD, HD.NGAY, KH.TENKH, KH.DIACHI;`},
+  {n:22,q:'Hóa đơn có tổng trị giá lớn nhất',sql:`SELECT TOP 1 WITH TIES HD.MAHD, HD.NGAY, KH.TENKH, KH.DIACHI,\n       SUM(CT.GIABAN * CT.SL) AS TongTriGia\nFROM HOADON HD\nJOIN KHACHHANG KH ON HD.MAKH = KH.MAKH\nJOIN CTHD CT ON HD.MAHD = CT.MAHD\nGROUP BY HD.MAHD, HD.NGAY, KH.TENKH, KH.DIACHI\nORDER BY TongTriGia DESC;`},
+  {n:23,q:'Hóa đơn có tổng trị giá lớn nhất trong tháng 5/2010',sql:`SELECT TOP 1 WITH TIES HD.MAHD, HD.NGAY, KH.TENKH, KH.DIACHI,\n       SUM(CT.GIABAN * CT.SL) AS TongTriGia\nFROM HOADON HD\nJOIN KHACHHANG KH ON HD.MAKH = KH.MAKH\nJOIN CTHD CT ON HD.MAHD = CT.MAHD\nWHERE MONTH(HD.NGAY) = 5 AND YEAR(HD.NGAY) = 2010\nGROUP BY HD.MAHD, HD.NGAY, KH.TENKH, KH.DIACHI\nORDER BY TongTriGia DESC;`},
+  {n:24,q:'Đếm mỗi khách hàng có bao nhiêu hóa đơn',sql:`SELECT KH.MAKH, KH.TENKH, COUNT(HD.MAHD) AS SoHoaDon\nFROM KHACHHANG KH\nLEFT JOIN HOADON HD ON KH.MAKH = HD.MAKH\nGROUP BY KH.MAKH, KH.TENKH;`},
+  {n:25,q:'Đếm mỗi khách hàng, mỗi tháng có bao nhiêu hóa đơn',sql:`SELECT KH.MAKH, KH.TENKH, YEAR(HD.NGAY) AS Nam, MONTH(HD.NGAY) AS Thang,\n       COUNT(HD.MAHD) AS SoHoaDon\nFROM KHACHHANG KH\nJOIN HOADON HD ON KH.MAKH = HD.MAKH\nGROUP BY KH.MAKH, KH.TENKH, YEAR(HD.NGAY), MONTH(HD.NGAY);`},
+  {n:26,q:'Khách hàng có số lượng hóa đơn nhiều nhất',sql:`SELECT TOP 1 WITH TIES KH.MAKH, KH.TENKH, KH.DIACHI, KH.DT, KH.EMAIL,\n       COUNT(HD.MAHD) AS SoHoaDon\nFROM KHACHHANG KH\nJOIN HOADON HD ON KH.MAKH = HD.MAKH\nGROUP BY KH.MAKH, KH.TENKH, KH.DIACHI, KH.DT, KH.EMAIL\nORDER BY SoHoaDon DESC;`},
+  {n:27,q:'Khách hàng mua số lượng hàng nhiều nhất',sql:`SELECT TOP 1 WITH TIES KH.MAKH, KH.TENKH, KH.DIACHI, KH.DT, KH.EMAIL,\n       SUM(CT.SL) AS TongSoLuong\nFROM KHACHHANG KH\nJOIN HOADON HD ON KH.MAKH = HD.MAKH\nJOIN CTHD CT ON HD.MAHD = CT.MAHD\nGROUP BY KH.MAKH, KH.TENKH, KH.DIACHI, KH.DT, KH.EMAIL\nORDER BY TongSoLuong DESC;`},
+  {n:28,q:'Mặt hàng được bán trong nhiều hóa đơn nhất',sql:`SELECT TOP 1 WITH TIES VT.MAVT, VT.TENVT, VT.DVT, VT.GIAMUA,\n       COUNT(DISTINCT CT.MAHD) AS SoHoaDon\nFROM VATTU VT\nJOIN CTHD CT ON VT.MAVT = CT.MAVT\nGROUP BY VT.MAVT, VT.TENVT, VT.DVT, VT.GIAMUA\nORDER BY SoHoaDon DESC;`},
+  {n:29,q:'Mặt hàng được bán nhiều nhất (tổng số lượng)',sql:`SELECT TOP 1 WITH TIES VT.MAVT, VT.TENVT, VT.DVT, VT.GIAMUA,\n       SUM(CT.SL) AS TongBan\nFROM VATTU VT\nJOIN CTHD CT ON VT.MAVT = CT.MAVT\nGROUP BY VT.MAVT, VT.TENVT, VT.DVT, VT.GIAMUA\nORDER BY TongBan DESC;`},
+  {n:30,q:'Tất cả khách hàng + số hóa đơn (0 nếu chưa mua)',sql:`SELECT KH.MAKH, KH.TENKH, KH.DIACHI, COUNT(HD.MAHD) AS SoHoaDon\nFROM KHACHHANG KH\nLEFT JOIN HOADON HD ON KH.MAKH = HD.MAKH\nGROUP BY KH.MAKH, KH.TENKH, KH.DIACHI;`}
+];
+
+const KW = /\b(SELECT|FROM|WHERE|JOIN|LEFT|RIGHT|INNER|ON|AND|OR|NOT|IS|NULL|IN|AS|GROUP BY|ORDER BY|DESC|ASC|SUM|COUNT|DISTINCT|TOP|WITH TIES|CASE|WHEN|THEN|ELSE|END|BETWEEN|MONTH|YEAR)\b/g;
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const hl = s => esc(s).replace(KW, m=>'<span class="kw">'+m+'</span>');
+
+const list = document.getElementById('list');
+const count = document.getElementById('count');
+const search = document.getElementById('q');
+
+function render(items){
+  list.innerHTML = '';
+  if(!items.length){ list.innerHTML = '<p class="empty">Không tìm thấy câu nào khớp.</p>'; count.textContent=''; return; }
+  count.textContent = 'Hiện ' + items.length + ' / ' + DATA.length + ' câu';
+  for(const it of items){
+    const card = document.createElement('div'); card.className='card';
+    card.innerHTML =
+      '<div class="q"><div class="num">'+it.n+'</div><div class="qtext">'+esc(it.q)+'</div></div>'+
+      '<div class="codewrap"><button class="copy" type="button" aria-label="Chép câu '+it.n+'">'+
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy</button>'+
+      '<pre><code>'+hl(it.sql)+'</code></pre></div>';
+    const btn = card.querySelector('.copy');
+    btn.addEventListener('click', ()=>copy(it.sql, btn));
+    list.appendChild(card);
+  }
+}
+
+function copy(text, btn){
+  const done = ()=>{ btn.classList.add('ok'); const o=btn.innerHTML; btn.textContent='Đã chép!';
+    setTimeout(()=>{ btn.classList.remove('ok'); btn.innerHTML=o; }, 1300); };
+  try{
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallback(text,done));
+  }catch(e){ fallback(text,done); }
+}
+function fallback(text, done){
+  try{
+    const ta=document.createElement('textarea'); ta.value=text;
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+  }catch(e){}
+}
+
+function norm(s){ return s.toLowerCase(); }
+search.addEventListener('input', ()=>{
+  const t = norm(search.value.trim());
+  if(!t){ render(DATA); return; }
+  render(DATA.filter(it => norm(it.q+' '+it.sql+' '+it.n).includes(t)));
+});
+
+render(DATA);
+</script>

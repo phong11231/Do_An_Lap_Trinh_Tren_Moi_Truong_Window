@@ -22,6 +22,7 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
 
         private void Form_Phieu_Dat_Phong_Load(object sender, EventArgs e)
         {
+            Giao_Dien.Ap_Dung(this);
             using (var db = new Quan_Ly_Khach_SanContext())
             {
                 foreach (var loai_phong in db.Phongs.Select(s => s.Loai_Phong).Distinct().ToList())

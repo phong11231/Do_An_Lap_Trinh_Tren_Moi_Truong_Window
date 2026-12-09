@@ -35,7 +35,7 @@
             Ngay_Su_Dung = new Label();
             date_time_ngay_su_dung = new DateTimePicker();
             Don_Gia_Rieng = new Label();
-            Text_Box_Gia_Theo_Ngay = new TextBox();
+            Text_Box_Don_Gia_Rieng = new TextBox();
             Btt_Them_Dich_Vu = new Button();
             Btt_Submit = new Button();
             Text_Box_So_Dich_Vu_Da_Chon = new TextBox();
@@ -90,6 +90,7 @@
             Combo_Box_Chon_Dich_Vu.Name = "Combo_Box_Chon_Dich_Vu";
             Combo_Box_Chon_Dich_Vu.Size = new Size(285, 39);
             Combo_Box_Chon_Dich_Vu.TabIndex = 5;
+            Combo_Box_Chon_Dich_Vu.SelectedIndexChanged += Combo_Box_Chon_Dich_Vu_SelectedIndexChanged;
             // 
             // Ngay_Su_Dung
             // 
@@ -119,14 +120,14 @@
             Don_Gia_Rieng.TabIndex = 10;
             Don_Gia_Rieng.Text = "Đơn Giá Riêng:";
             // 
-            // Text_Box_Gia_Theo_Ngay
+            // Text_Box_Don_Gia_Rieng
             // 
-            Text_Box_Gia_Theo_Ngay.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            Text_Box_Gia_Theo_Ngay.Location = new Point(729, 226);
-            Text_Box_Gia_Theo_Ngay.Name = "Text_Box_Gia_Theo_Ngay";
-            Text_Box_Gia_Theo_Ngay.ReadOnly = true;
-            Text_Box_Gia_Theo_Ngay.Size = new Size(332, 30);
-            Text_Box_Gia_Theo_Ngay.TabIndex = 11;
+            Text_Box_Don_Gia_Rieng.Font = new Font("Times New Roman", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            Text_Box_Don_Gia_Rieng.Location = new Point(729, 226);
+            Text_Box_Don_Gia_Rieng.Name = "Text_Box_Don_Gia_Rieng";
+            Text_Box_Don_Gia_Rieng.ReadOnly = true;
+            Text_Box_Don_Gia_Rieng.Size = new Size(332, 30);
+            Text_Box_Don_Gia_Rieng.TabIndex = 11;
             // 
             // Btt_Them_Dich_Vu
             // 
@@ -198,7 +199,7 @@
             Controls.Add(Text_Box_So_Dich_Vu_Da_Chon);
             Controls.Add(Btt_Submit);
             Controls.Add(Btt_Them_Dich_Vu);
-            Controls.Add(Text_Box_Gia_Theo_Ngay);
+            Controls.Add(Text_Box_Don_Gia_Rieng);
             Controls.Add(Don_Gia_Rieng);
             Controls.Add(date_time_ngay_su_dung);
             Controls.Add(Ngay_Su_Dung);
@@ -224,7 +225,7 @@
         private Label Ngay_Su_Dung;
         private DateTimePicker date_time_ngay_su_dung;
         private Label Don_Gia_Rieng;
-        private TextBox Text_Box_Gia_Theo_Ngay;
+        private TextBox Text_Box_Don_Gia_Rieng;
         private Button Btt_Them_Dich_Vu;
         private Button Btt_Submit;
         private TextBox Text_Box_So_Dich_Vu_Da_Chon;

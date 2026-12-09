@@ -1,0 +1,216 @@
+using System;
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
+    // ============================================================
+    //  SẮP XẾP LẠI LAYOUT cho đẹp + thoáng (chạy runtime, KHÔNG đụng Designer.cs)
+    //  Gọi tự động trong Giao_Dien.Ap_Dung.
+    // ============================================================
+    public static class Bo_Tri {
+        private const string SKIP = "giao_dien_bo_qua";   // tag để Giao_Dien không tô đè
+
+        public static bool Sap_Xep(Form form) {
+            switch (form.Name) {
+                case "Form_Quan_Ly_Phieu_Dat_Phong": Quan_Ly_Phieu(form);     return true;
+                case "Form_Phieu_Dat_Phong":         Tao_Phieu_Dat(form);     return true;
+                case "Form_Phieu_Su_Dung_Dich_Vu":   Tao_Phieu_Dich_Vu(form); return true;
+                default: return false;
+            }
+        }
+
+        // ===== Helper =====
+        private static Control Tim(Form f, string name) {
+            var arr = f.Controls.Find(name, true);
+            return arr.Length > 0 ? arr[0] : null;
+        }
+
+        private static Label Muc(string text, int x, int y, int w) {
+            return new Label {
+                Text = text, Location = new Point(x, y), Size = new Size(w, 42),
+                BackColor = Giao_Dien.Navy, ForeColor = Giao_Dien.Gold,
+                Font = new Font("Segoe UI", 13F, FontStyle.Bold),
+                TextAlign = ContentAlignment.MiddleLeft, Padding = new Padding(16, 0, 0, 0),
+                UseMnemonic = false,   // để dấu "&" hiện bình thường
+                Tag = SKIP
+            };
+        }
+
+        private static Panel The(int x, int y, int w, int h) {
+            return new Panel { BackColor = Giao_Dien.Trang, Location = new Point(x, y), Size = new Size(w, h), Tag = SKIP };
+        }
+
+        private static void The_Add(Form form, int x, int y, int w, int h) {
+            var p = The(x, y, w, h); form.Controls.Add(p); p.SendToBack();
+        }
+        private static void Muc_Add(Form form, string t, int x, int y, int w) {
+            var m = Muc(t, x, y, w); form.Controls.Add(m); m.BringToFront();
+        }
+        // Đặt 1 nhãn
+        private static void Nhan(Form form, string name, int x, int y) {
+            var l = Tim(form, name); if (l != null) { l.AutoSize = true; l.Location = new Point(x, y); }
+        }
+        // 1 hàng: nhãn trên - ô nhập dưới (ô rộng = iw)
+        private static void O(Form form, string lb, string input, int x, int y, int iw) {
+            Nhan(form, lb, x, y);
+            var inp = Tim(form, input); if (inp != null) { inp.Location = new Point(x, y + 40); inp.Width = iw; }
+        }
+        private static void Tieu_De_Bang(Form form, string name, int h) {
+            var t = Tim(form, name); if (t != null) { t.AutoSize = false; t.Dock = DockStyle.Top; t.Height = h; }
+        }
+        // Phóng to form xong thì căn giữa màn hình
+        private static void Can_Giua(Form form) {
+            var wa = Screen.FromControl(form).WorkingArea;
+            form.Location = new Point(wa.X + (wa.Width - form.Width) / 2, wa.Y + (wa.Height - form.Height) / 2);
+        }
+
+        // ================= FORM QUẢN LÝ PHIẾU ĐẶT PHÒNG =================
+        private static void Quan_Ly_Phieu(Form form) {
+            int M = 24, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            var title = Tim(form, "Title_Quan_Ly_Phieu_Dat_Phong");
+            if (title != null) title.Height = 64;
+            int topY = 64 + M;
+
+            int searchH = 320;
+            int gridH = Math.Max(240, H - topY - searchH - M * 2);
+
+            var grid = Tim(form, "data_grid_view_quan_ly_phieu_dat_phong");
+            if (grid != null) {
+                grid.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                grid.Location = new Point(M, topY);
+                grid.Size = new Size(W - M * 2, gridH);
+            }
+
+            int areaTop = topY + gridH + M;
+            The_Add(form, M, areaTop, W - M * 2, searchH);
+
+            int colButW = 340;
+            int bx = W - M - 28 - colButW;
+
+            Muc_Add(form, "🔍   TÌM KIẾM PHIẾU", M, areaTop, bx - M - 40);
+            Muc_Add(form, "⚙   THAO TÁC", bx, areaTop, colButW);
+
+            int sx = M + 28, sy = areaTop + 64, rowH = 58;
+            string[] lbls = { "Search_Theo_Ma_Phieu", "Search_Theo_Ma_Khach_Hang", "Search_CCCD", "Search_Theo_Ma_Nhan_Vien" };
+            string[] txts = { "Text_Box_Tim_Theo_Ma_Phieu", "Text_Box_Search_Theo_Ma_Khach_Hang", "Text_Box_Search_Theo_CCCD", "Text_Box_Search_Theo_Ma_Nhan_Vien" };
+            string[] btns = { "Btt_Tim_Theo_Ma_Phieu", "Btt_Search_Theo_Ma_Khach_Hang", "Btt_Search_Theo_CCCD", "Btt_Search_Theo_Ma_Nhan_Vien" };
+            for (int i = 0; i < 4; i++) {
+                int y = sy + i * rowH;
+                var lb = Tim(form, lbls[i]); var tx = Tim(form, txts[i]); var bt = Tim(form, btns[i]);
+                if (lb != null) { lb.AutoSize = true; lb.Location = new Point(sx, y + 8); }
+                if (tx != null) { tx.Location = new Point(sx + 370, y); tx.Size = new Size(300, 34); }
+                if (bt != null) { bt.Location = new Point(sx + 690, y - 2); bt.Size = new Size(120, 40); }
+            }
+
+            var lamMoi = Tim(form, "Btt_Lam_Moi"); var tao = Tim(form, "Btt_Tao_Phieu"); var xoa = Tim(form, "Btt_Xoa_Phieu_Dang_Chon");
+            if (lamMoi != null) { lamMoi.Location = new Point(bx, sy);       lamMoi.Size = new Size(colButW, 54); }
+            if (tao    != null) { tao.Location    = new Point(bx, sy + 66);  tao.Size    = new Size(colButW, 54); }
+            if (xoa    != null) { xoa.Location    = new Point(bx, sy + 132); xoa.Size    = new Size(colButW, 54); }
+
+            foreach (var n in new[] { "label1", "label2", "label3" }) {
+                var d = Tim(form, n); if (d != null) d.Visible = false;
+            }
+        }
+
+        // ================= FORM TẠO PHIẾU ĐẶT PHÒNG =================
+        private static void Tao_Phieu_Dat(Form form) {
+            form.ClientSize = new Size(1360, 940);   // phóng to cho thoáng
+            Can_Giua(form);
+            int M = 28, W = form.ClientSize.Width, H = form.ClientSize.Height;
+            Tieu_De_Bang(form, "Title_Form_Phieu_Dat_Phong", 66);
+            int topY = 66 + M;
+
+            int cardW = (W - 3 * M) / 2;
+            int cardH = H - topY - M - 100;     // chừa chỗ nút Submit
+            int lX = M, rX = M * 2 + cardW;
+
+            The_Add(form, lX, topY, cardW, cardH);
+            The_Add(form, rX, topY, cardW, cardH);
+            Muc_Add(form, "👤   KHÁCH HÀNG", lX, topY, cardW);
+            Muc_Add(form, "🏨   PHÒNG & NGÀY", rX, topY, cardW);
+
+            int lix = lX + 28, rix = rX + 28, iw = cardW - 56;
+            int top = topY + 72, bot = topY + cardH - 24;
+            double step = (bot - top) / 6.0;      // 6 hàng, dàn đều theo chiều dọc
+
+            // --- Cột trái: khách hàng ---
+            int y = top;
+            Nhan(form, "Khach_Hang_Moi_Cu", lix, y);
+            var gb = Tim(form, "check_khach_moi_");
+            if (gb != null) { gb.BackColor = Giao_Dien.Trang; gb.Location = new Point(lix, y + 30); gb.Size = new Size(iw, 54); }
+            // xếp 2 radio nằm ngang cho gọn (toạ độ tương đối trong groupbox)
+            var rMoi = Tim(form, "Radio_Khach_Moi"); if (rMoi != null) rMoi.Location = new Point(18, 22);
+            var rCu  = Tim(form, "Radio_Khach_Cu");  if (rCu  != null) rCu.Location  = new Point(190, 22);
+
+            y = top + (int)(1 * step); O(form, "Title_Nhap_Ten_Khach_Hang", "Text_Nhap_Ten_Khach_Hang", lix, y, iw);
+            y = top + (int)(2 * step); O(form, "Title_CCCD",                 "Text_CCCD",                 lix, y, iw);
+            y = top + (int)(3 * step); O(form, "Title_Quoc_Tich",            "Text_Quoc_Tich",            lix, y, iw);
+            y = top + (int)(4 * step); O(form, "Title_So_Dien_Thoai",        "Text_So_Dien_Thoai",        lix, y, iw);
+            y = top + (int)(5 * step);
+            Nhan(form, "Title_Gioi_Tinh", lix, y + 6);
+            var rNam = Tim(form, "Radio_Nam"); if (rNam != null) rNam.Location = new Point(lix + 170, y + 4);
+            var rNu  = Tim(form, "Radio_Nu");  if (rNu  != null) rNu.Location  = new Point(lix + 320, y + 4);
+
+            // --- Cột phải: phòng & ngày ---
+            y = top + (int)(0 * step); O(form, "Title_Loai_Phong",            "combo_box_Loai_Phong",      rix, y, iw);
+            y = top + (int)(1 * step); O(form, "Title_Ma_Phong",              "combo_box_So_Phong",        rix, y, iw);
+            y = top + (int)(2 * step); O(form, "Title_Ngay_Nhan_Phong",       "date_time_Ngay_Nhan_Phong", rix, y, iw);
+            y = top + (int)(3 * step); O(form, "Title_Ngay_Tra_Phong_Du_Kien","date_time_Ngay_Tra_Du_Kien",rix, y, iw);
+            y = top + (int)(4 * step); O(form, "Title_Tien_Coc",              "Text_Tien_Coc",             rix, y, iw);
+            y = top + (int)(5 * step);
+            Nhan(form, "Title_So_Phong_Da_Dat", rix, y);
+            var txSP = Tim(form, "Text_So_Phong_Da_Dat"); if (txSP != null) { txSP.Location = new Point(rix, y + 34); txSP.Width = iw - 175; }
+            var btAdd = Tim(form, "btt_Them_Phong"); if (btAdd != null) { btAdd.Location = new Point(rix + iw - 160, y + 30); btAdd.Size = new Size(160, 42); }
+
+            var sub = Tim(form, "Submit_Tao_Phieu_Dat_Phong");
+            if (sub != null) { sub.Size = new Size(400, 58); sub.Location = new Point((W - 400) / 2, topY + cardH + 14); }
+        }
+
+        // ================= FORM TẠO PHIẾU SỬ DỤNG DỊCH VỤ =================
+        private static void Tao_Phieu_Dich_Vu(Form form) {
+            form.ClientSize = new Size(1240, 920);   // phóng to cho thoáng
+            Can_Giua(form);
+            int M = 28, W = form.ClientSize.Width, H = form.ClientSize.Height;
+            Tieu_De_Bang(form, "Tỉtle_Tao_Phieu_Su_Du_Dich_Vu", 66);
+            int topY = 66 + M;
+
+            // Card nhập thông tin (cao để các hàng giãn xa)
+            int inH = 420;
+            The_Add(form, M, topY, W - 2 * M, inH);
+            Muc_Add(form, "📋   THÔNG TIN DỊCH VỤ", M, topY, W - 2 * M);
+
+            int c1 = M + 32, c2 = W / 2 + 16;
+            int colW = W / 2 - M - 48;             // ô rộng gần nửa form
+            int top = topY + 70;
+            double step = (inH - 70 - 30) / 3.0;   // 3 hàng dàn đều, giãn xa
+
+            // Hàng A (full): mã phiếu/phòng
+            int yA = top;
+            Nhan(form, "Nhap_CCCD_MKH_MPTP_MP", c1, yA);
+            var txTT = Tim(form, "Text_Box_Thong_Tin"); if (txTT != null) { txTT.Location = new Point(c1, yA + 40); txTT.Width = W - 2 * M - 64; }
+            // Hàng B: chọn dịch vụ | đơn giá
+            int yB = top + (int)step;
+            O(form, "Chon_Dich_Vu",  "Combo_Box_Chon_Dich_Vu",  c1, yB, colW);
+            O(form, "Don_Gia_Rieng", "Text_Box_Don_Gia_Rieng",  c2, yB, colW);
+            // Hàng C: số lượng | ngày
+            int yC = top + (int)(2 * step);
+            O(form, "So_Luong",     "Text_Box_So_Luong",        c1, yC, 260);
+            O(form, "Ngay_Su_Dung", "date_time_ngay_su_dung",   c2, yC, colW);
+
+            // Card danh sách đã chọn
+            int listTop = topY + inH + M;
+            int listH = H - listTop - M - 100;
+            The_Add(form, M, listTop, W - 2 * M, listH);
+            Muc_Add(form, "🧾   CÁC DỊCH VỤ ĐÃ CHỌN", M, listTop, W - 2 * M);
+            var lbCac = Tim(form, "Cac_Dich_Vu_Da_Chon"); if (lbCac != null) lbCac.Visible = false;
+            var txList = Tim(form, "Text_Box_So_Dich_Vu_Da_Chon");
+            if (txList != null) { txList.Location = new Point(M + 28, listTop + 54); txList.Size = new Size(W - 2 * M - 56, listH - 74); }
+
+            // Nút Thêm / Submit
+            int btnY = listTop + listH + M;
+            var them = Tim(form, "Btt_Them_Dich_Vu"); if (them != null) { them.Size = new Size(360, 60); them.Location = new Point(W / 2 - 380, btnY); }
+            var sub = Tim(form, "Btt_Submit");        if (sub != null)  { sub.Size = new Size(360, 60);  sub.Location = new Point(W / 2 + 20, btnY); }
+        }
+    }
+}

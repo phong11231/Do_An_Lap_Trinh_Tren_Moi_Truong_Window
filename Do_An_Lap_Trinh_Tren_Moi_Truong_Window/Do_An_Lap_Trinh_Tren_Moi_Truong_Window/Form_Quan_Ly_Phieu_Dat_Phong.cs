@@ -17,6 +17,7 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
         }
 
         private void Form_Quan_Ly_Phieu_Dat_Phong_Load(object sender, EventArgs e) {
+            Giao_Dien.Ap_Dung(this);
             using (var db = new Quan_Ly_Khach_SanContext()) {
                 Hien_Bang(db.Phieu_Dat_Phongs.Include(p => p.Ma_Khach_HangNavigation).ToList());
 
