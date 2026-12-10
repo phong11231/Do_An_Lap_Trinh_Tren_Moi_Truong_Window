@@ -9,6 +9,8 @@ public partial class Tien_Nghi
 
     public string? Ten_Tien_Nghi { get; set; }
 
+    public string? Tinh_Trang_Lap_Dat { get; set; }
+
     public virtual ICollection<Chi_Tiet_Phieu_Den_Bu> Chi_Tiet_Phieu_Den_Bus { get; set; } = new List<Chi_Tiet_Phieu_Den_Bu>();
 
     public virtual ICollection<Chi_Tiet_Phieu_Lap_Dat> Chi_Tiet_Phieu_Lap_Dats { get; set; } = new List<Chi_Tiet_Phieu_Lap_Dat>();

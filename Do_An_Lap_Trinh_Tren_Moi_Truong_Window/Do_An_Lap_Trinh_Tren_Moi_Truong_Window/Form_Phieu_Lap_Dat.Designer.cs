@@ -30,13 +30,18 @@
             Title = new Label();
             Combo_Box_Tien_Nghi = new ComboBox();
             Combo_Box_Ma_Phong = new ComboBox();
-            Ma_Tien_Nghi = new Label();
             Tien_Nghi = new Label();
             Ma_Phong = new Label();
             Loai_Phong = new Label();
             Combo_Box_Loai_Phong = new ComboBox();
             Date_Time_Ngay_Lap_Dat = new DateTimePicker();
             Ngay_Lap_Dat = new Label();
+            Btt_Submit = new Button();
+            Btt_Them_Tien_Nghi = new Button();
+            So_Luong = new Label();
+            Text_Box_So_Luong = new TextBox();
+            Text_Box_Tien_Nghi_Da_Chon = new TextBox();
+            Xoa_Tien_Nghi_Da_Chon = new Button();
             SuspendLayout();
             // 
             // Title
@@ -63,15 +68,7 @@
             Combo_Box_Ma_Phong.Name = "Combo_Box_Ma_Phong";
             Combo_Box_Ma_Phong.Size = new Size(151, 28);
             Combo_Box_Ma_Phong.TabIndex = 2;
-            // 
-            // Ma_Tien_Nghi
-            // 
-            Ma_Tien_Nghi.AutoSize = true;
-            Ma_Tien_Nghi.Location = new Point(81, 102);
-            Ma_Tien_Nghi.Name = "Ma_Tien_Nghi";
-            Ma_Tien_Nghi.Size = new Size(98, 20);
-            Ma_Tien_Nghi.TabIndex = 3;
-            Ma_Tien_Nghi.Text = "Mã Tiện Nghi";
+            Combo_Box_Ma_Phong.SelectedIndexChanged += Combo_Box_Ma_Phong_SelectedIndexChanged;
             // 
             // Tien_Nghi
             // 
@@ -107,6 +104,7 @@
             Combo_Box_Loai_Phong.Name = "Combo_Box_Loai_Phong";
             Combo_Box_Loai_Phong.Size = new Size(151, 28);
             Combo_Box_Loai_Phong.TabIndex = 7;
+            Combo_Box_Loai_Phong.SelectedIndexChanged += Combo_Box_Loai_Phong_SelectedIndexChanged;
             // 
             // Date_Time_Ngay_Lap_Dat
             // 
@@ -124,23 +122,83 @@
             Ngay_Lap_Dat.TabIndex = 9;
             Ngay_Lap_Dat.Text = "Ngày Lắp Đặt";
             // 
+            // Btt_Submit
+            // 
+            Btt_Submit.Location = new Point(773, 425);
+            Btt_Submit.Name = "Btt_Submit";
+            Btt_Submit.Size = new Size(94, 29);
+            Btt_Submit.TabIndex = 10;
+            Btt_Submit.Text = "Submit";
+            Btt_Submit.UseVisualStyleBackColor = true;
+            Btt_Submit.Click += Btt_Submit_Click;
+            // 
+            // Btt_Them_Tien_Nghi
+            // 
+            Btt_Them_Tien_Nghi.Location = new Point(773, 374);
+            Btt_Them_Tien_Nghi.Name = "Btt_Them_Tien_Nghi";
+            Btt_Them_Tien_Nghi.Size = new Size(94, 29);
+            Btt_Them_Tien_Nghi.TabIndex = 11;
+            Btt_Them_Tien_Nghi.Text = "Thêm Tiện Nghi";
+            Btt_Them_Tien_Nghi.UseVisualStyleBackColor = true;
+            Btt_Them_Tien_Nghi.Click += Btt_Them_Tien_Nghi_Click;
+            // 
+            // So_Luong
+            // 
+            So_Luong.AutoSize = true;
+            So_Luong.Location = new Point(81, 203);
+            So_Luong.Name = "So_Luong";
+            So_Luong.Size = new Size(75, 20);
+            So_Luong.TabIndex = 12;
+            So_Luong.Text = "Số Lượng:";
+            // 
+            // Text_Box_So_Luong
+            // 
+            Text_Box_So_Luong.Location = new Point(254, 196);
+            Text_Box_So_Luong.Name = "Text_Box_So_Luong";
+            Text_Box_So_Luong.Size = new Size(151, 27);
+            Text_Box_So_Luong.TabIndex = 13;
+            // 
+            // Text_Box_Tien_Nghi_Da_Chon
+            // 
+            Text_Box_Tien_Nghi_Da_Chon.Location = new Point(560, 115);
+            Text_Box_Tien_Nghi_Da_Chon.Multiline = true;
+            Text_Box_Tien_Nghi_Da_Chon.Name = "Text_Box_Tien_Nghi_Da_Chon";
+            Text_Box_Tien_Nghi_Da_Chon.Size = new Size(518, 225);
+            Text_Box_Tien_Nghi_Da_Chon.TabIndex = 14;
+            // 
+            // Xoa_Tien_Nghi_Da_Chon
+            // 
+            Xoa_Tien_Nghi_Da_Chon.Location = new Point(921, 386);
+            Xoa_Tien_Nghi_Da_Chon.Name = "Xoa_Tien_Nghi_Da_Chon";
+            Xoa_Tien_Nghi_Da_Chon.Size = new Size(94, 29);
+            Xoa_Tien_Nghi_Da_Chon.TabIndex = 15;
+            Xoa_Tien_Nghi_Da_Chon.Text = "Xóa tất cả tiện nghi đã chọn";
+            Xoa_Tien_Nghi_Da_Chon.UseVisualStyleBackColor = true;
+            Xoa_Tien_Nghi_Da_Chon.Click += Xoa_Tien_Nghi_Da_Chon_Click;
+            // 
             // Form_Phieu_Lap_Dat
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1132, 626);
+            Controls.Add(Xoa_Tien_Nghi_Da_Chon);
+            Controls.Add(Text_Box_Tien_Nghi_Da_Chon);
+            Controls.Add(Text_Box_So_Luong);
+            Controls.Add(So_Luong);
+            Controls.Add(Btt_Them_Tien_Nghi);
+            Controls.Add(Btt_Submit);
             Controls.Add(Ngay_Lap_Dat);
             Controls.Add(Date_Time_Ngay_Lap_Dat);
             Controls.Add(Combo_Box_Loai_Phong);
             Controls.Add(Loai_Phong);
             Controls.Add(Ma_Phong);
             Controls.Add(Tien_Nghi);
-            Controls.Add(Ma_Tien_Nghi);
             Controls.Add(Combo_Box_Ma_Phong);
             Controls.Add(Combo_Box_Tien_Nghi);
             Controls.Add(Title);
             Name = "Form_Phieu_Lap_Dat";
             Text = "Form_Phieu_Lap_Dat";
+            Load += Form_Phieu_Lap_Dat_Load;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -150,12 +208,17 @@
         private Label Title;
         private ComboBox Combo_Box_Tien_Nghi;
         private ComboBox Combo_Box_Ma_Phong;
-        private Label Ma_Tien_Nghi;
         private Label Tien_Nghi;
         private Label Ma_Phong;
         private Label Loai_Phong;
         private ComboBox Combo_Box_Loai_Phong;
         private DateTimePicker Date_Time_Ngay_Lap_Dat;
         private Label Ngay_Lap_Dat;
+        private Button Btt_Submit;
+        private Button Btt_Them_Tien_Nghi;
+        private Label So_Luong;
+        private TextBox Text_Box_So_Luong;
+        private TextBox Text_Box_Tien_Nghi_Da_Chon;
+        private Button Xoa_Tien_Nghi_Da_Chon;
     }
 }

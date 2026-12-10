@@ -16,6 +16,7 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                 case "Form_Phieu_Dat_Phong":         Tao_Phieu_Dat(form);     return true;
                 case "Form_Phieu_Su_Dung_Dich_Vu":   Tao_Phieu_Dich_Vu(form); return true;
                 case "Form_Quan_Ly_Phieu_Su_Dung_Dich_Vu": Quan_Ly_Dich_Vu(form); return true;
+                case "Form_Phieu_Lap_Dat":           Tao_Phieu_Lap_Dat(form); return true;
                 default: return false;
             }
         }
@@ -271,6 +272,66 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
             var lamMoi = Tim(form, "Btt_Lam_Moi"); var xoa = Tim(form, "Xoa_Phieu");
             if (lamMoi != null) { lamMoi.Location = new Point(bx, rowTop);       lamMoi.Size = new Size(colButW, 84); }
             if (xoa    != null) { xoa.Location    = new Point(bx, rowTop + 108); xoa.Size    = new Size(colButW, 84); }
+        }
+
+        // ================= FORM TẠO PHIẾU LẮP ĐẶT =================
+        private static void Tao_Phieu_Lap_Dat(Form form) {
+            form.Text = "Tạo Phiếu Lắp Đặt";
+            form.ClientSize = new Size(1200, 840);     // phóng to: 2 cột
+            Can_Giua(form);
+            int M = 28, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            // Tiêu đề -> dải băng navy-gold
+            Tieu_De_Bang(form, "Title", 66);
+            int topY = 66 + M;
+
+            // 2 thẻ: trái = nhập liệu, phải = tiện nghi đã chọn
+            int cardW = (W - 3 * M) / 2;
+            int cardH = H - topY - M - 100;            // chừa chỗ nút Lưu
+            int lX = M, rX = 2 * M + cardW;
+            The_Add(form, lX, topY, cardW, cardH);
+            The_Add(form, rX, topY, cardW, cardH);
+            Muc_Add(form, "📋   THÔNG TIN LẮP ĐẶT", lX, topY, cardW);
+            Muc_Add(form, "🧾   TIỆN NGHI ĐÃ CHỌN", rX, topY, cardW);
+
+            // --- Cột trái: 5 ô nhập + nút Thêm ---
+            int lix = lX + 36, iw = cardW - 72;
+            int top = topY + 80;
+            double step = (cardH - 80 - 90) / 5.0;     // 5 hàng, chừa chỗ nút Thêm cuối card
+
+            int y = top + (int)(0 * step); O(form, "Loai_Phong",   "Combo_Box_Loai_Phong",   lix, y, iw);
+            y = top + (int)(1 * step);     O(form, "Ma_Phong",     "Combo_Box_Ma_Phong",     lix, y, iw);
+            y = top + (int)(2 * step);     O(form, "Tien_Nghi",    "Combo_Box_Tien_Nghi",    lix, y, iw);
+            y = top + (int)(3 * step);     O(form, "So_Luong",     "Text_Box_So_Luong",      lix, y, iw);
+            y = top + (int)(4 * step);     O(form, "Ngay_Lap_Dat", "Date_Time_Ngay_Lap_Dat", lix, y, iw);
+
+            var them = Tim(form, "Btt_Them_Tien_Nghi");
+            if (them != null) { them.Size = new Size(iw, 52); them.Location = new Point(lix, topY + cardH - 68); }
+
+            // --- Cột phải: ô hiển thị đã chọn + nút Xóa tất cả dưới cùng ---
+            if (Tim(form, "Text_Box_Tien_Nghi_Da_Chon") is TextBox tb) {
+                tb.Multiline = true;
+                tb.ScrollBars = ScrollBars.Vertical;
+                tb.Font = new Font("Segoe UI", 13F);           // chữ to dễ đọc khi thuyết trình
+                tb.Location = new Point(rX + 28, topY + 64);
+                tb.Size = new Size(cardW - 56, cardH - 148);   // chừa chỗ nút Xóa
+                tb.Tag = "giao_dien_bo_qua";                    // giữ nền trắng, khỏi tô đè
+                tb.BackColor = Giao_Dien.Trang;
+                tb.BorderStyle = BorderStyle.FixedSingle;
+            }
+            var xoaDs = Tim(form, "Xoa_Tien_Nghi_Da_Chon");
+            if (xoaDs != null) {                                // name chứa "xoa" -> tự tô ĐỎ
+                xoaDs.Size = new Size(cardW - 56, 52);
+                xoaDs.Location = new Point(rX + 28, topY + cardH - 68);
+            }
+
+            // --- Submit: giữa dưới cùng ---
+            var sub = Tim(form, "Btt_Submit");
+            if (sub != null) {
+                sub.Text = "Lưu phiếu lắp đặt";
+                sub.Size = new Size(400, 60);
+                sub.Location = new Point((W - 400) / 2, topY + cardH + 20);
+            }
         }
     }
 }

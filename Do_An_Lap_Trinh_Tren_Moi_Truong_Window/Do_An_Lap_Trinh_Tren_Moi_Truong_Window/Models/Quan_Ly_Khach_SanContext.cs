@@ -301,6 +301,7 @@ public partial class Quan_Ly_Khach_SanContext : DbContext
 
             entity.Property(e => e.Ma_Tien_Nghi).HasMaxLength(50);
             entity.Property(e => e.Ten_Tien_Nghi).HasMaxLength(50);
+            entity.Property(e => e.Tinh_Trang_Lap_Dat).HasMaxLength(50);
         });
 
         OnModelCreatingPartial(modelBuilder);
