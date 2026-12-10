@@ -15,6 +15,7 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                 case "Form_Quan_Ly_Phieu_Dat_Phong": Quan_Ly_Phieu(form);     return true;
                 case "Form_Phieu_Dat_Phong":         Tao_Phieu_Dat(form);     return true;
                 case "Form_Phieu_Su_Dung_Dich_Vu":   Tao_Phieu_Dich_Vu(form); return true;
+                case "Form_Quan_Ly_Phieu_Su_Dung_Dich_Vu": Quan_Ly_Dich_Vu(form); return true;
                 default: return false;
             }
         }
@@ -211,6 +212,65 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
             int btnY = listTop + listH + M;
             var them = Tim(form, "Btt_Them_Dich_Vu"); if (them != null) { them.Size = new Size(360, 60); them.Location = new Point(W / 2 - 380, btnY); }
             var sub = Tim(form, "Btt_Submit");        if (sub != null)  { sub.Size = new Size(360, 60);  sub.Location = new Point(W / 2 + 20, btnY); }
+        }
+
+        // ================= FORM QUẢN LÝ PHIẾU SỬ DỤNG DỊCH VỤ =================
+        private static void Quan_Ly_Dich_Vu(Form form) {
+            form.Text = "Quản Lý Phiếu Sử Dụng Dịch Vụ";   // tên trên thanh tiêu đề cho đẹp
+            form.WindowState = FormWindowState.Maximized;    // full screen
+            int M = 24, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            // Tiêu đề -> dải băng navy-gold
+            Tieu_De_Bang(form, "Title", 70);
+            int topY = 70 + M;
+
+            int searchH = 470;                 // vùng tìm kiếm 5 hàng -> cao, dàn đều
+            int gridH = Math.Max(240, H - topY - searchH - M * 2);
+
+            // Bảng ở trên, cột trải đều kín ngang
+            if (Tim(form, "Data_Grid_View") is DataGridView grid) {
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;   // cột tự chia đều hết bề ngang
+                grid.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                grid.Location = new Point(M, topY);
+                grid.Size = new Size(W - M * 2, gridH);
+            }
+
+            // Thẻ trắng chứa vùng tìm kiếm + thao tác
+            int areaTop = topY + gridH + M;
+            The_Add(form, M, areaTop, W - M * 2, searchH);
+
+            int colButW = 400;
+            int bx = W - M - 28 - colButW;     // cột nút thao tác bên phải
+
+            Muc_Add(form, "🔍   TÌM KIẾM PHIẾU", M, areaTop, bx - M - 40);
+            Muc_Add(form, "⚙   THAO TÁC", bx, areaTop, colButW);
+
+            // 5 hàng tìm kiếm: nhãn | ô nhập (kéo dài) | nút — TO & dàn đều cho dễ nhìn khi thuyết trình
+            int sx = M + 36;
+            int sectionRight = bx - 56;                 // mép phải vùng tìm kiếm
+            int btnW = 210, btnH = 62;
+            int txX = sx + 340;                         // ô nhập bắt đầu sau nhãn
+            int btnX = sectionRight - btnW;             // nút sát mép phải vùng tìm
+            int txW = Math.Max(320, btnX - 32 - txX);   // ô nhập kéo dài lấp chỗ trống
+
+            int rowTop = areaTop + 96, rowBot = areaTop + searchH - 56;
+            double rstep = (rowBot - rowTop) / 4.0;      // 5 hàng dàn đều khắp card
+
+            string[] lbls = { "Tim_Theo_Phieu_Dat_Phong", "Tim_Theo_Ma_Phong", "Tìm_Theo_Ma_Nhan_Vien", "Tim_Theo_Ma_Khach_Hang", "Tim_Theo_CCCD" };
+            string[] txts = { "Text_Box_Tim_Theo_Phieu_Dat_Phong", "Text_Box_Tim_Theo_Ma_Phong", "Text_Box_Tim_Theo_Ma_Nhan_Vien", "Text_Box_Tim_Theo_Ma_Khach_Hang", "Text_Box_Tim_Theo_CCCD" };
+            string[] btns = { "Btt_Search_Theo_Phieu_Dat_Phong", "Btt_Search_Theo_Ma_Phong", "Btt_Search_Theo_Ma_Nhan_Vien", "Btt_Search_Theo_Ma_Khach_Hang", "Btt_Search_Theo_CCCD" };
+            for (int i = 0; i < 5; i++) {
+                int y = rowTop + (int)(i * rstep);
+                var lb = Tim(form, lbls[i]); var tx = Tim(form, txts[i]); var bt = Tim(form, btns[i]);
+                if (lb != null) { lb.AutoSize = true; lb.RightToLeft = RightToLeft.No; lb.Font = new Font("Segoe UI", 15F, FontStyle.Bold); lb.Location = new Point(sx, y + 12); }
+                if (tx != null) { tx.Font = new Font("Segoe UI", 17F); tx.Location = new Point(txX, y); tx.Width = txW; }
+                if (bt != null) { bt.Location = new Point(btnX, y - 6); bt.Size = new Size(btnW, btnH); }
+            }
+
+            // Cột thao tác: Làm mới + Xóa (TO cho dễ bấm & nhìn)
+            var lamMoi = Tim(form, "Btt_Lam_Moi"); var xoa = Tim(form, "Xoa_Phieu");
+            if (lamMoi != null) { lamMoi.Location = new Point(bx, rowTop);       lamMoi.Size = new Size(colButW, 84); }
+            if (xoa    != null) { xoa.Location    = new Point(bx, rowTop + 108); xoa.Size    = new Size(colButW, 84); }
         }
     }
 }

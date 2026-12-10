@@ -45,8 +45,8 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
 
         private void btt_Quan_Ly_Dich_Vu_Click(object sender, EventArgs e)
         {
-            Form_Quan_Ly_Dich_Vu form_quan_ly_dich_vu = new Form_Quan_Ly_Dich_Vu();
-            form_quan_ly_dich_vu.Show();
+            Form_Quan_Ly_Phieu_Su_Dung_Dich_Vu form_quan_ly_phieu_su_dung_dich_vu = new Form_Quan_Ly_Phieu_Su_Dung_Dich_Vu();
+            form_quan_ly_phieu_su_dung_dich_vu.Show();
         }
 
         private void btt_Quan_Ly_Phieu_Lap_Dat_Click(object sender, EventArgs e)

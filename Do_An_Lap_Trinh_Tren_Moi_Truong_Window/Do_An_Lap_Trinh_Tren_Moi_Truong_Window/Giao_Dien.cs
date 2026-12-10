@@ -178,21 +178,21 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
             g.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
             g.AllowUserToResizeRows = false;
 
-            g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            g.ColumnHeadersHeight = 46;
+            g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;   // tự cao theo nội dung
             g.ColumnHeadersDefaultCellStyle.BackColor = Navy;
             g.ColumnHeadersDefaultCellStyle.ForeColor = Trang;
-            g.ColumnHeadersDefaultCellStyle.Font = new Font(FONT, 11F, FontStyle.Bold);
+            g.ColumnHeadersDefaultCellStyle.Font = new Font(FONT, 12.5F, FontStyle.Bold);
             g.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            g.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;   // tên cột dài -> xuống dòng, khỏi bị cắt
 
-            g.DefaultCellStyle.Font = new Font(FONT, 10F);
+            g.DefaultCellStyle.Font = new Font(FONT, 12F);       // chữ to, dễ nhìn khi thuyết trình
             g.DefaultCellStyle.ForeColor = Chu_Dam;
             g.DefaultCellStyle.BackColor = Trang;
             g.DefaultCellStyle.SelectionBackColor = Gold;
             g.DefaultCellStyle.SelectionForeColor = Navy;
-            g.DefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
+            g.DefaultCellStyle.Padding = new Padding(8, 4, 8, 4);
             g.AlternatingRowsDefaultCellStyle.BackColor = Dong_Xen_Ke;
-            g.RowTemplate.Height = 38;
+            g.RowTemplate.Height = 46;
         }
 
         // ---- THẺ NỀN TRẮNG (card) đặt phía sau các control cho đỡ trống ----
