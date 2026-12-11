@@ -60,7 +60,9 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                 if (list_tien_nghi.Count == 0) {
                     return;
                 }
-                string ma_phieu = "PLD" + (db.Phieu_Lap_Dats.ToList().Count + 1).ToString("D2");
+                int max_pld = db.Phieu_Lap_Dats.Select(p => p.Ma_Phieu_Lap_Dat).ToList()
+                    .Select(m => int.Parse(m.Substring(3))).DefaultIfEmpty(0).Max();
+                string ma_phieu = "PLD" + (max_pld + 1).ToString("D2");
                 foreach (var i in list_tien_nghi) {
                     db.Chi_Tiet_Phieu_Lap_Dats.Add(new Chi_Tiet_Phieu_Lap_Dat {
                         Ma_Phieu_Lap_Dat = ma_phieu,
@@ -79,6 +81,7 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                 db.SaveChanges();
                 list_tien_nghi.Clear();
                 Combo_Box_Ma_Phong.SelectedIndex = -1;
+                Text_Box_Tien_Nghi_Da_Chon.Text = "";
                 MessageBox.Show("Tao thanh cong phieu lap dat", "Thong bao",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
@@ -134,7 +137,7 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                     str_b.AppendLine($"Ma tien nghi: {i.Key} | Ten tien nghi: {i.Value}");
                 }
                 Text_Box_Tien_Nghi_Da_Chon.Text = str_b.ToString();
-                Text_Box_So_Luong.Text = "";
+                
             }
         }
 

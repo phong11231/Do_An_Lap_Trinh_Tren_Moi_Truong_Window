@@ -143,7 +143,9 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                 }
 
               
-                string ma_phieu = "PSDDV" + (db.Phieu_Su_Dung_Dich_Vus.Count() + 1).ToString("D2");
+                int max_psddv = db.Phieu_Su_Dung_Dich_Vus.Select(p => p.Ma_Phieu_Su_Dung_Dich_Vu).ToList()
+                    .Select(m => int.Parse(m.Substring(5))).DefaultIfEmpty(0).Max();
+                string ma_phieu = "PSDDV" + (max_psddv + 1).ToString("D2");
                 string input = Text_Box_Thong_Tin.Text.Trim();
                 string? ma_pdp = db.Phieu_Dat_Phongs.Any(s => s.Ma_Phieu_Dat_Phong == input)
                     ? input

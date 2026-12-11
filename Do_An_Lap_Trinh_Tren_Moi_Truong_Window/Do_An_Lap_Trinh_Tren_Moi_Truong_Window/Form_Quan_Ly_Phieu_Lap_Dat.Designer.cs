@@ -33,14 +33,16 @@
             Ma_Nhan_Vien = new Label();
             Ma_Phieu_Lap_Dat = new Label();
             Ngay_Lap_Dat = new Label();
-            this.Date_Time_Lap_Dat = new DateTimePicker();
-            this.Text_Box_Ma_Phieu = new TextBox();
-            this.Text_Box_Ma_Nhan_Vien = new TextBox();
+            Date_Time_Lap_Dat = new DateTimePicker();
+            Text_Box_Ma_Phieu = new TextBox();
+            Text_Box_Ma_Nhan_Vien = new TextBox();
             Text_Box_Ma_Phong = new TextBox();
-            Btt_Sear_Ma_Phong = new Button();
+            Btt_Search_Ma_Phong = new Button();
             Btt_Search_Ma_Nhan_Vien = new Button();
             Btt_Search_Ma_Phieu = new Button();
             Btt_Search_Date_Time = new Button();
+            Btt_Xoa = new Button();
+            Btt_Tao_Phieu = new Button();
             ((System.ComponentModel.ISupportInitialize)Data_Grid_View).BeginInit();
             SuspendLayout();
             // 
@@ -100,24 +102,24 @@
             // 
             // Date_Time_Lap_Dat
             // 
-            this.Date_Time_Lap_Dat.Location = new Point(208, 556);
-            this.Date_Time_Lap_Dat.Name = "Date_Time_Lap_Dat";
-            this.Date_Time_Lap_Dat.Size = new Size(250, 27);
-            this.Date_Time_Lap_Dat.TabIndex = 6;
+            Date_Time_Lap_Dat.Location = new Point(208, 556);
+            Date_Time_Lap_Dat.Name = "Date_Time_Lap_Dat";
+            Date_Time_Lap_Dat.Size = new Size(250, 27);
+            Date_Time_Lap_Dat.TabIndex = 6;
             // 
             // Text_Box_Ma_Phieu
             // 
-            this.Text_Box_Ma_Phieu.Location = new Point(208, 510);
-            this.Text_Box_Ma_Phieu.Name = "Text_Box_Ma_Phieu";
-            this.Text_Box_Ma_Phieu.Size = new Size(125, 27);
-            this.Text_Box_Ma_Phieu.TabIndex = 7;
+            Text_Box_Ma_Phieu.Location = new Point(208, 510);
+            Text_Box_Ma_Phieu.Name = "Text_Box_Ma_Phieu";
+            Text_Box_Ma_Phieu.Size = new Size(125, 27);
+            Text_Box_Ma_Phieu.TabIndex = 7;
             // 
             // Text_Box_Ma_Nhan_Vien
             // 
-            this.Text_Box_Ma_Nhan_Vien.Location = new Point(208, 463);
-            this.Text_Box_Ma_Nhan_Vien.Name = "Text_Box_Ma_Nhan_Vien";
-            this.Text_Box_Ma_Nhan_Vien.Size = new Size(125, 27);
-            this.Text_Box_Ma_Nhan_Vien.TabIndex = 8;
+            Text_Box_Ma_Nhan_Vien.Location = new Point(208, 463);
+            Text_Box_Ma_Nhan_Vien.Name = "Text_Box_Ma_Nhan_Vien";
+            Text_Box_Ma_Nhan_Vien.Size = new Size(125, 27);
+            Text_Box_Ma_Nhan_Vien.TabIndex = 8;
             // 
             // Text_Box_Ma_Phong
             // 
@@ -126,15 +128,15 @@
             Text_Box_Ma_Phong.Size = new Size(125, 27);
             Text_Box_Ma_Phong.TabIndex = 9;
             // 
-            // Btt_Sear_Ma_Phong
+            // Btt_Search_Ma_Phong
             // 
-            Btt_Sear_Ma_Phong.Location = new Point(428, 420);
-            Btt_Sear_Ma_Phong.Name = "Btt_Sear_Ma_Phong";
-            Btt_Sear_Ma_Phong.Size = new Size(94, 29);
-            Btt_Sear_Ma_Phong.TabIndex = 10;
-            Btt_Sear_Ma_Phong.Text = "Search";
-            Btt_Sear_Ma_Phong.UseVisualStyleBackColor = true;
-            Btt_Sear_Ma_Phong.Click += Btt_Sear_Ma_Phong_Click;
+            Btt_Search_Ma_Phong.Location = new Point(428, 420);
+            Btt_Search_Ma_Phong.Name = "Btt_Search_Ma_Phong";
+            Btt_Search_Ma_Phong.Size = new Size(94, 29);
+            Btt_Search_Ma_Phong.TabIndex = 10;
+            Btt_Search_Ma_Phong.Text = "Search";
+            Btt_Search_Ma_Phong.UseVisualStyleBackColor = true;
+            Btt_Search_Ma_Phong.Click += Search;
             // 
             // Btt_Search_Ma_Nhan_Vien
             // 
@@ -144,6 +146,7 @@
             Btt_Search_Ma_Nhan_Vien.TabIndex = 11;
             Btt_Search_Ma_Nhan_Vien.Text = "Search";
             Btt_Search_Ma_Nhan_Vien.UseVisualStyleBackColor = true;
+            Btt_Search_Ma_Nhan_Vien.Click += Search;
             // 
             // Btt_Search_Ma_Phieu
             // 
@@ -153,6 +156,7 @@
             Btt_Search_Ma_Phieu.TabIndex = 12;
             Btt_Search_Ma_Phieu.Text = "Search";
             Btt_Search_Ma_Phieu.UseVisualStyleBackColor = true;
+            Btt_Search_Ma_Phieu.Click += Search;
             // 
             // Btt_Search_Date_Time
             // 
@@ -162,20 +166,43 @@
             Btt_Search_Date_Time.TabIndex = 13;
             Btt_Search_Date_Time.Text = "Search";
             Btt_Search_Date_Time.UseVisualStyleBackColor = true;
+            Btt_Search_Date_Time.Click += Search;
+            // 
+            // Btt_Xoa
+            // 
+            Btt_Xoa.Location = new Point(834, 434);
+            Btt_Xoa.Name = "Btt_Xoa";
+            Btt_Xoa.Size = new Size(94, 29);
+            Btt_Xoa.TabIndex = 14;
+            Btt_Xoa.Text = "Xóa Các Phiếu Đang Chọn";
+            Btt_Xoa.UseVisualStyleBackColor = true;
+            Btt_Xoa.Click += Btt_Xoa_Click;
+            // 
+            // Btt_Tao_Phieu
+            // 
+            Btt_Tao_Phieu.Location = new Point(834, 508);
+            Btt_Tao_Phieu.Name = "Btt_Tao_Phieu";
+            Btt_Tao_Phieu.Size = new Size(94, 29);
+            Btt_Tao_Phieu.TabIndex = 15;
+            Btt_Tao_Phieu.Text = "Tạo Phiếu Mới";
+            Btt_Tao_Phieu.UseVisualStyleBackColor = true;
+            Btt_Tao_Phieu.Click += Btt_Tao_Phieu_Click;
             // 
             // Form_Quan_Ly_Phieu_Lap_Dat
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1367, 683);
+            Controls.Add(Btt_Tao_Phieu);
+            Controls.Add(Btt_Xoa);
             Controls.Add(Btt_Search_Date_Time);
             Controls.Add(Btt_Search_Ma_Phieu);
             Controls.Add(Btt_Search_Ma_Nhan_Vien);
-            Controls.Add(Btt_Sear_Ma_Phong);
+            Controls.Add(Btt_Search_Ma_Phong);
             Controls.Add(Text_Box_Ma_Phong);
-            Controls.Add(this.Text_Box_Ma_Nhan_Vien);
-            Controls.Add(this.Text_Box_Ma_Phieu);
-            Controls.Add(this.Date_Time_Lap_Dat);
+            Controls.Add(Text_Box_Ma_Nhan_Vien);
+            Controls.Add(Text_Box_Ma_Phieu);
+            Controls.Add(Date_Time_Lap_Dat);
             Controls.Add(Ngay_Lap_Dat);
             Controls.Add(Ma_Phieu_Lap_Dat);
             Controls.Add(Ma_Nhan_Vien);
@@ -202,9 +229,11 @@
         private TextBox Text_Box_Ma_Phieu;
         private TextBox Text_Box_Ma_Nhan_Vien;
         private TextBox Text_Box_Ma_Phong;
-        private Button Btt_Sear_Ma_Phong;
+        private Button Btt_Search_Ma_Phong;
         private Button Btt_Search_Ma_Nhan_Vien;
         private Button Btt_Search_Ma_Phieu;
         private Button Btt_Search_Date_Time;
+        private Button Btt_Xoa;
+        private Button Btt_Tao_Phieu;
     }
 }

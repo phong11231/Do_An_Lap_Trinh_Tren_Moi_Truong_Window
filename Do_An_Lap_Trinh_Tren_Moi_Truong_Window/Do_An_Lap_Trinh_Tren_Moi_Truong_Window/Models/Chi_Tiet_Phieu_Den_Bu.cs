@@ -9,8 +9,6 @@ public partial class Chi_Tiet_Phieu_Den_Bu
 
     public string Ma_Tien_Nghi { get; set; } = null!;
 
-    public int? So_Luong_Den_Bu { get; set; }
-
     public double? Don_Gia_Den_Bu { get; set; }
 
     public virtual Phieu_Den_Bu Ma_Phieu_Den_BuNavigation { get; set; } = null!;

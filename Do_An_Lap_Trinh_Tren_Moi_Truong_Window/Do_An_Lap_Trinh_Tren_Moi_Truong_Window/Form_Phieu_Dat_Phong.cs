@@ -172,7 +172,9 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
                 string ma_khach_hang;
                 if (ma_khach_cu == "")
                 {
-                    ma_khach_hang = "KH" + (db.Khach_Hangs.Count() + 1).ToString("D2");  
+                    int max_kh = db.Khach_Hangs.Select(k => k.Ma_Khach_Hang).ToList()
+                        .Select(m => int.Parse(m.Substring(2))).DefaultIfEmpty(0).Max();
+                    ma_khach_hang = "KH" + (max_kh + 1).ToString("D2");
                     string gioi_tinh = Radio_Nam.Checked ? "Nam" : "Nữ";                   
                     db.Khach_Hangs.Add(new Khach_Hang
                     {
@@ -186,7 +188,9 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
                 else 
                     ma_khach_hang = ma_khach_cu;
                 //==================================================
-                string ma_phieu_dat = "PDP" + (db.Phieu_Dat_Phongs.Count() + 1).ToString("D2");
+                int max_pdp = db.Phieu_Dat_Phongs.Select(p => p.Ma_Phieu_Dat_Phong).ToList()
+                    .Select(m => int.Parse(m.Substring(3))).DefaultIfEmpty(0).Max();
+                string ma_phieu_dat = "PDP" + (max_pdp + 1).ToString("D2");
                 double tong_coc = 0;
                 foreach(var ma_phong in list_ma_phong) {
                     var p = db.Phongs.FirstOrDefault(s => s.Ma_Phong == ma_phong);

@@ -17,6 +17,9 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                 case "Form_Phieu_Su_Dung_Dich_Vu":   Tao_Phieu_Dich_Vu(form); return true;
                 case "Form_Quan_Ly_Phieu_Su_Dung_Dich_Vu": Quan_Ly_Dich_Vu(form); return true;
                 case "Form_Phieu_Lap_Dat":           Tao_Phieu_Lap_Dat(form); return true;
+                case "Form_Quan_Ly_Phieu_Lap_Dat":   Quan_Ly_Lap_Dat(form);   return true;
+                case "Form_Phieu_Den_Bu":            Phieu_Den_Bu(form);      return true;
+                case "Form_Quan_Ly_Phieu_Den_Bu":    Quan_Ly_Den_Bu(form);    return true;
                 default: return false;
             }
         }
@@ -331,6 +334,192 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                 sub.Text = "Lưu phiếu lắp đặt";
                 sub.Size = new Size(400, 60);
                 sub.Location = new Point((W - 400) / 2, topY + cardH + 20);
+            }
+        }
+
+        // ================= FORM QUẢN LÝ PHIẾU LẮP ĐẶT =================
+        private static void Quan_Ly_Lap_Dat(Form form) {
+            form.Text = "Quản Lý Phiếu Lắp Đặt";
+            form.WindowState = FormWindowState.Maximized;    // full screen
+            int M = 24, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            // Tiêu đề -> dải băng navy-gold
+            Tieu_De_Bang(form, "Title", 70);
+            int topY = 70 + M;
+
+            int searchH = 420;                 // vùng tìm kiếm 4 hàng -> cao, dàn đều
+            int gridH = Math.Max(240, H - topY - searchH - M * 2);
+
+            // Bảng ở trên, cột trải đều kín ngang
+            if (Tim(form, "Data_Grid_View") is DataGridView grid) {
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;   // cột chia hết ngang
+                grid.DefaultCellStyle.WrapMode = DataGridViewTriState.True;        // cho chữ XUỐNG DÒNG -> khỏi cắt
+                grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;     // hàng tự cao theo nội dung
+                grid.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                grid.Location = new Point(M, topY);
+                grid.Size = new Size(W - M * 2, gridH);
+
+                // cột "Tien_Nghi" dài -> cho rộng hơn (gắn vào DataBindingComplete để chạy lại mỗi lần search)
+                grid.DataBindingComplete -= Cot_Tien_Nghi_Rong;
+                grid.DataBindingComplete += Cot_Tien_Nghi_Rong;
+                Cot_Tien_Nghi_Rong(grid, null);
+            }
+
+            // Thẻ trắng chứa vùng tìm kiếm + thao tác
+            int areaTop = topY + gridH + M;
+            The_Add(form, M, areaTop, W - M * 2, searchH);
+
+            int colButW = 400;
+            int bx = W - M - 28 - colButW;     // cột nút thao tác bên phải
+
+            Muc_Add(form, "🔍   TÌM KIẾM PHIẾU", M, areaTop, bx - M - 40);
+            Muc_Add(form, "⚙   THAO TÁC", bx, areaTop, colButW);
+
+            // 4 hàng tìm: nhãn | ô nhập (kéo dài) | nút — TO & dàn đều
+            int sx = M + 36;
+            int sectionRight = bx - 56;
+            int btnW = 210, btnH = 62;
+            int txX = sx + 360;
+            int btnX = sectionRight - btnW;
+            int txW = Math.Max(300, btnX - 32 - txX);
+
+            int rowTop = areaTop + 96, rowBot = areaTop + searchH - 56;
+            double rstep = (rowBot - rowTop) / 3.0;      // 4 hàng dàn đều khắp card
+
+            string[] lbls = { "Ma_Phong", "Ma_Nhan_Vien", "Ma_Phieu_Lap_Dat", "Ngay_Lap_Dat" };
+            string[] inps = { "Text_Box_Ma_Phong", "Text_Box_Ma_Nhan_Vien", "Text_Box_Ma_Phieu", "Date_Time_Lap_Dat" };
+            string[] btns = { "Btt_Search_Ma_Phong", "Btt_Search_Ma_Nhan_Vien", "Btt_Search_Ma_Phieu", "Btt_Search_Date_Time" };
+            for (int i = 0; i < 4; i++) {
+                int y = rowTop + (int)(i * rstep);
+                var lb = Tim(form, lbls[i]); var tx = Tim(form, inps[i]); var bt = Tim(form, btns[i]);
+                if (lb != null) { lb.AutoSize = true; lb.Font = new Font("Segoe UI", 15F, FontStyle.Bold); lb.Location = new Point(sx, y + 12); }
+                if (tx != null) { tx.Font = new Font("Segoe UI", 16F); tx.Location = new Point(txX, y); tx.Width = txW; }
+                if (bt != null) { bt.Location = new Point(btnX, y - 6); bt.Size = new Size(btnW, btnH); }
+            }
+
+            // Cột thao tác: Tạo phiếu mới (trên) + Xóa (dưới) — TO cho dễ bấm
+            var tao = Tim(form, "Btt_Tao_Phieu");
+            var xoa = Tim(form, "Btt_Xoa");
+            if (tao != null) { tao.Location = new Point(bx, rowTop);       tao.Size = new Size(colButW, 100); }
+            if (xoa != null) { xoa.Location = new Point(bx, rowTop + 124); xoa.Size = new Size(colButW, 100); }  // tên chứa "Xoa" -> tự đỏ
+        }
+
+        // Cột chứa "Tien_Nghi" (Tien_Nghi / Cac_Tien_Nghi_Hong) nội dung dài -> cho rộng gấp ~3 cột khác
+        private static void Cot_Tien_Nghi_Rong(object sender, DataGridViewBindingCompleteEventArgs e) {
+            var g = (DataGridView)sender;
+            foreach (DataGridViewColumn c in g.Columns)
+                if (c.Name.Contains("Tien_Nghi")) c.FillWeight = 300;
+        }
+
+        // ================= FORM QUẢN LÝ PHIẾU ĐỀN BÙ =================
+        private static void Quan_Ly_Den_Bu(Form form) {
+            form.Text = "Quản Lý Phiếu Đền Bù";
+            form.WindowState = FormWindowState.Maximized;    // full screen
+            int M = 24, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            // Tiêu đề -> dải băng navy-gold
+            Tieu_De_Bang(form, "Title", 70);
+            int topY = 70 + M;
+
+            int searchH = 420;                 // vùng tìm kiếm 4 hàng
+            int gridH = Math.Max(240, H - topY - searchH - M * 2);
+
+            // Bảng ở trên, cột trải đều kín ngang
+            if (Tim(form, "Data_Grid_View") is DataGridView grid) {
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;   // cột chia hết ngang
+                grid.DefaultCellStyle.WrapMode = DataGridViewTriState.True;        // chữ xuống dòng -> khỏi cắt
+                grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;     // hàng tự cao
+                grid.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                grid.Location = new Point(M, topY);
+                grid.Size = new Size(W - M * 2, gridH);
+
+                // cột tiện nghi dài -> rộng hơn (gắn vào DataBindingComplete để chạy lại mỗi lần search)
+                grid.DataBindingComplete -= Cot_Tien_Nghi_Rong;
+                grid.DataBindingComplete += Cot_Tien_Nghi_Rong;
+                Cot_Tien_Nghi_Rong(grid, null);
+            }
+
+            // Thẻ trắng chứa vùng tìm kiếm + thao tác
+            int areaTop = topY + gridH + M;
+            The_Add(form, M, areaTop, W - M * 2, searchH);
+
+            int colButW = 400;
+            int bx = W - M - 28 - colButW;     // cột nút thao tác bên phải
+
+            Muc_Add(form, "🔍   TÌM KIẾM PHIẾU", M, areaTop, bx - M - 40);
+            Muc_Add(form, "⚙   THAO TÁC", bx, areaTop, colButW);
+
+            // 4 hàng tìm: nhãn | ô nhập (kéo dài) | nút — TO & dàn đều
+            int sx = M + 36;
+            int sectionRight = bx - 56;
+            int btnW = 210, btnH = 62;
+            int txX = sx + 360;
+            int btnX = sectionRight - btnW;
+            int txW = Math.Max(300, btnX - 32 - txX);
+
+            int rowTop = areaTop + 96, rowBot = areaTop + searchH - 56;
+            double rstep = (rowBot - rowTop) / 3.0;      // 4 hàng dàn đều khắp card
+
+            string[] lbls = { "Ma_Phieu", "Ma_Nhan_Vien", "Ma_Phieu_Dat_Phong", "Ngay_Lap_Phieu" };
+            string[] inps = { "Text_Box_Ma_Phieu_Den_Bu", "Text_Box_Ma_Nhan_Vien", "Text_Box_Ma_Phieu_Dat_Phong", "Date_Time_Ngay_Tao" };
+            string[] btns = { "Btt_Search_Ma_Phieu_Den_Bu", "Btt_Search_Ma_Nhan_Vien", "Btt_Search_Ma_Phieu_Dat_Phong", "Btt_Search_Date_Time" };
+            for (int i = 0; i < 4; i++) {
+                int y = rowTop + (int)(i * rstep);
+                var lb = Tim(form, lbls[i]); var tx = Tim(form, inps[i]); var bt = Tim(form, btns[i]);
+                if (lb != null) { lb.AutoSize = true; lb.Font = new Font("Segoe UI", 15F, FontStyle.Bold); lb.Location = new Point(sx, y + 12); }
+                if (tx != null) { tx.Font = new Font("Segoe UI", 16F); tx.Location = new Point(txX, y); tx.Width = txW; }
+                if (bt != null) { bt.Location = new Point(btnX, y - 6); bt.Size = new Size(btnW, btnH); }
+            }
+
+            // Cột thao tác: 3 nút dọc — Làm Mới (trên) | Tạo Phiếu Mới (giữa) | Xóa (dưới, tự đỏ)
+            int bH = 92, gap = 16;
+            var lam_moi = Tim(form, "Btt_Lam_Moi");
+            var tao     = Tim(form, "Btt_Tao_Phieu_Moi");
+            var xoa     = Tim(form, "Btt_Xoa");
+            if (lam_moi != null) { lam_moi.Location = new Point(bx, rowTop);                  lam_moi.Size = new Size(colButW, bH); }
+            if (tao != null)     { tao.Location     = new Point(bx, rowTop + (bH + gap));     tao.Size     = new Size(colButW, bH); }
+            if (xoa != null)     { xoa.Location     = new Point(bx, rowTop + 2 * (bH + gap)); xoa.Size     = new Size(colButW, bH); }  // tên chứa "Xoa" -> tự đỏ
+        }
+
+        // ================= FORM TẠO PHIẾU ĐỀN BÙ (nhỏ gọn) =================
+        private static void Phieu_Den_Bu(Form form) {
+            form.Text = "Tạo Phiếu Đền Bù";
+            form.ClientSize = new Size(900, 620);   // nhỏ gọn, 1 ô + 1 nút + list
+            Can_Giua(form);
+            int M = 28, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            // Tiêu đề -> dải băng navy-gold
+            Tieu_De_Bang(form, "Title", 66);
+            int topY = 66 + M;
+
+            // 1 thẻ bao hết
+            int cardX = M, cardY = topY, cardW = W - 2 * M, cardH = H - topY - M;
+            The_Add(form, cardX, cardY, cardW, cardH);
+            Muc_Add(form, "📋   TẠO PHIẾU ĐỀN BÙ", cardX, cardY, cardW);
+
+            int inX = cardX + 28;
+            int rowY = cardY + 72;
+
+            // Hàng nhập: nhãn | ô | nút
+            var lb = Tim(form, "Ma_Phieu_Tao_Phong");
+            if (lb != null) { lb.AutoSize = true; lb.Font = new Font("Segoe UI", 12F, FontStyle.Bold); lb.Location = new Point(inX, rowY + 8); }
+
+            var tx = Tim(form, "Text_Box_Ma_Phieu_Tao_Phong");
+            if (tx != null) { tx.Font = new Font("Segoe UI", 13F); tx.Location = new Point(inX + 200, rowY); tx.Width = 230; }
+
+            var bt = Tim(form, "Btt_Phieu_Tao_Phong");
+            if (bt != null) { bt.Location = new Point(inX + 450, rowY - 4); bt.Size = new Size(330, 44); }
+
+            // Ô list tiện nghi hư: lấp phần còn lại của card
+            if (Tim(form, "Text_Box_List_Tien_Nghi_Hong") is TextBox list) {
+                list.Multiline = true;
+                list.ScrollBars = ScrollBars.Vertical;
+                list.Font = new Font("Consolas", 11F);   // mono -> cột thẳng hàng
+                list.Location = new Point(inX, rowY + 64);
+                list.Size = new Size(cardW - 56, cardH - (rowY + 64 - cardY) - 24);
+                list.Tag = SKIP;
+                list.BackColor = Giao_Dien.Trang;
+                list.BorderStyle = BorderStyle.FixedSingle;
             }
         }
     }
