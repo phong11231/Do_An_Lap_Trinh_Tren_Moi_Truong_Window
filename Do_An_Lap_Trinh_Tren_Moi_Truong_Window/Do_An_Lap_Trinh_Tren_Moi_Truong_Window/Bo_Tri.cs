@@ -20,6 +20,8 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                 case "Form_Quan_Ly_Phieu_Lap_Dat":   Quan_Ly_Lap_Dat(form);   return true;
                 case "Form_Phieu_Den_Bu":            Phieu_Den_Bu(form);      return true;
                 case "Form_Quan_Ly_Phieu_Den_Bu":    Quan_Ly_Den_Bu(form);    return true;
+                case "Form_Hoa_Don":                 Hoa_Don(form);           return true;
+                case "Form_Quan_Ly_Hoa_Don":         Quan_Ly_Hoa_Don(form);   return true;
                 default: return false;
             }
         }
@@ -479,6 +481,116 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
             if (lam_moi != null) { lam_moi.Location = new Point(bx, rowTop);                  lam_moi.Size = new Size(colButW, bH); }
             if (tao != null)     { tao.Location     = new Point(bx, rowTop + (bH + gap));     tao.Size     = new Size(colButW, bH); }
             if (xoa != null)     { xoa.Location     = new Point(bx, rowTop + 2 * (bH + gap)); xoa.Size     = new Size(colButW, bH); }  // tên chứa "Xoa" -> tự đỏ
+        }
+
+        // ================= FORM QUẢN LÝ HÓA ĐƠN (read-only, chỉ tra cứu) =================
+        private static void Quan_Ly_Hoa_Don(Form form) {
+            form.Text = "Quản Lý Hóa Đơn";
+            form.WindowState = FormWindowState.Maximized;    // full screen
+            int M = 24, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            // Tiêu đề -> dải băng navy-gold
+            Tieu_De_Bang(form, "Title", 70);
+            int topY = 70 + M;
+
+            int searchH = 420;                 // vùng tìm kiếm 4 hàng
+            int gridH = Math.Max(240, H - topY - searchH - M * 2);
+
+            // Bảng ở trên, cột trải đều kín ngang
+            if (Tim(form, "Data_Grid_View") is DataGridView grid) {
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                grid.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+                grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+                grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                grid.ReadOnly = true;                              // chỉ xem, không sửa
+                grid.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                grid.Location = new Point(M, topY);
+                grid.Size = new Size(W - M * 2, gridH);
+            }
+
+            // Thẻ trắng chứa vùng tìm kiếm (full ngang, KHÔNG có cột thao tác vì read-only)
+            int areaTop = topY + gridH + M;
+            The_Add(form, M, areaTop, W - 2 * M, searchH);
+            Muc_Add(form, "🔍   TÌM KIẾM HÓA ĐƠN", M, areaTop, W - 2 * M);
+
+            // 4 hàng tìm: nhãn | ô nhập | nút — TO & dàn đều
+            int sx = M + 40;
+            int btnW = 200, btnH = 60;
+            int txX = sx + 340;
+            int txW = 380;
+            int btnX = txX + txW + 40;
+
+            int rowTop = areaTop + 96, rowBot = areaTop + searchH - 56;
+            double rstep = (rowBot - rowTop) / 3.0;      // 4 hàng dàn đều
+
+            string[] lbls = { "Ma_Hoa_Don", "Ma_Nhan_Vien", "Ma_Khach_Hang", "CCCD" };
+            string[] inps = { "Text_Box_Ma_Hoa_Don", "Text_Box_Ma_Nhan_Vien", "Text_Box_Ma_Khach_Hang", "Text_Box_CCCD" };
+            string[] btns = { "Btt_Search_Ma_Hoa_Don", "Btt_Search_Ma_Nhan_Vien", "Btt_Search_Ma_Khach_Hang", "Btt_Search_CCCD" };
+            for (int i = 0; i < 4; i++) {
+                int y = rowTop + (int)(i * rstep);
+                var lb = Tim(form, lbls[i]); var tx = Tim(form, inps[i]); var bt = Tim(form, btns[i]);
+                if (lb != null) { lb.AutoSize = true; lb.Font = new Font("Segoe UI", 15F, FontStyle.Bold); lb.Location = new Point(sx, y + 12); }
+                if (tx != null) { tx.Font = new Font("Segoe UI", 16F); tx.Location = new Point(txX, y); tx.Width = txW; }
+                if (bt != null) { bt.Location = new Point(btnX, y - 4); bt.Size = new Size(btnW, btnH); }
+            }
+
+            // Nút "Tạo Hóa Đơn Mới": bên phải vùng tìm, to & nổi bật (gold)
+            var tao = Tim(form, "Tao_Hoa_Don");
+            if (tao != null) {
+                int taoW = 320, taoH = 92;
+                tao.Size = new Size(taoW, taoH);
+                tao.Location = new Point(W - M - 48 - taoW, areaTop + (searchH - taoH) / 2);
+                tao.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            }
+        }
+
+        // ================= FORM XUẤT HÓA ĐƠN =================
+        private static void Hoa_Don(Form form) {
+            form.Text = "Xuất Hóa Đơn";
+            form.ClientSize = new Size(1120, 680);
+            Can_Giua(form);
+            int M = 28, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            // Tiêu đề -> dải băng navy-gold
+            Tieu_De_Bang(form, "Title", 70);
+            int topY = 70 + M;
+
+            // Thẻ tìm kiếm: nhãn CCCD | ô | nút Search
+            int searchCardH = 112;
+            The_Add(form, M, topY, W - 2 * M, searchCardH);
+            Muc_Add(form, "🔍   TÌM KHÁCH THEO CCCD", M, topY, W - 2 * M);
+
+            int rowY = topY + 56;
+            var lb = Tim(form, "CCCD");
+            if (lb != null) { lb.AutoSize = true; lb.Font = new Font("Segoe UI", 14F, FontStyle.Bold); lb.Location = new Point(M + 36, rowY + 6); }
+            var tx = Tim(form, "Text_Box_CCCD");
+            if (tx != null) { tx.Font = new Font("Segoe UI", 15F); tx.Location = new Point(M + 200, rowY); tx.Width = 320; }
+            var btS = Tim(form, "Btt_Search");
+            if (btS != null) { btS.Location = new Point(M + 548, rowY - 4); btS.Size = new Size(160, 46); }
+
+            // Grid ở giữa (lớn, trải ngang)
+            int gridY = topY + searchCardH + M;
+            int submitH = 68;
+            int gridH = H - gridY - submitH - M * 2;
+            if (Tim(form, "Data_Grid_View") is DataGridView grid) {
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                grid.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+                grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
+                grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;   // click là chọn cả dòng
+                grid.MultiSelect = true;                                        // chọn nhiều phiếu
+                grid.ReadOnly = true;
+                grid.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                grid.Location = new Point(M, gridY);
+                grid.Size = new Size(W - 2 * M, gridH);
+            }
+
+            // Nút Xuất Hóa Đơn: dưới phải, to & nổi bật (gold)
+            var btSub = Tim(form, "Btt_Submit");
+            if (btSub != null) {
+                btSub.Size = new Size(300, submitH);
+                btSub.Location = new Point(W - M - 300, gridY + gridH + M - 8);
+                btSub.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            }
         }
 
         // ================= FORM TẠO PHIẾU ĐỀN BÙ (nhỏ gọn) =================
