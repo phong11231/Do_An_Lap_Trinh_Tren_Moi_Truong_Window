@@ -183,6 +183,7 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
                         Gioi_Tinh_Khach_Hang = gioi_tinh,
                         CCCD = Text_CCCD.Text,
                         So_Dien_Thoai_Khach_Hang = Text_So_Dien_Thoai.Text,
+                        Quoc_Tich = Text_Quoc_Tich.Text.Trim()
                     });
                 }
                 else 

@@ -22,6 +22,7 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                 case "Form_Quan_Ly_Phieu_Den_Bu":    Quan_Ly_Den_Bu(form);    return true;
                 case "Form_Hoa_Don":                 Hoa_Don(form);           return true;
                 case "Form_Quan_Ly_Hoa_Don":         Quan_Ly_Hoa_Don(form);   return true;
+                case "Form_Quan_Ly_Khach_Hang":      Quan_Ly_Khach_Hang(form); return true;
                 default: return false;
             }
         }
@@ -541,6 +542,86 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                 tao.Size = new Size(taoW, taoH);
                 tao.Location = new Point(W - M - 48 - taoW, areaTop + (searchH - taoH) / 2);
                 tao.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
+            }
+        }
+
+        // ================= FORM QUẢN LÝ KHÁCH HÀNG (Xem + Tìm + Sửa) =================
+        private static void Quan_Ly_Khach_Hang(Form form) {
+            form.Text = "Quản Lý Khách Hàng";
+            form.WindowState = FormWindowState.Maximized;
+            int M = 24, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            Tieu_De_Bang(form, "Title", 70);
+            int topY = 70 + M;
+
+            int botH = 564;                       // vùng dưới: tìm (100) + M + sửa (440)
+            int gridH = Math.Max(220, H - topY - botH - M * 2);
+
+            // Bảng khách hàng ở trên, trải kín ngang
+            if (Tim(form, "Data_Grid_View") is DataGridView grid) {
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                grid.ReadOnly = true;
+                grid.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                grid.Location = new Point(M, topY);
+                grid.Size = new Size(W - M * 2, gridH);
+            }
+
+            // --- Thẻ TÌM KIẾM (1 hàng) ---
+            int searchTop = topY + gridH + M;
+            int searchH = 100;
+            The_Add(form, M, searchTop, W - 2 * M, searchH);
+            Muc_Add(form, "🔍   TÌM KIẾM", M, searchTop, W - 2 * M);
+
+            int sRow = searchTop + 50;
+            if (Tim(form, "MaKH_CCCD_TenKH") is Label lbTim) {
+                lbTim.AutoSize = true;
+                lbTim.Text = "Tìm (Mã / Tên / CCCD):";          // rút gọn -> khỏi tràn đè ô
+                lbTim.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+                lbTim.Location = new Point(M + 36, sRow + 6);
+            }
+            var txTim = Tim(form, "Text_Box_Input");
+            var btTim = Tim(form, "Btt_Search");
+            if (txTim != null) { txTim.Font = new Font("Segoe UI", 15F); txTim.Location = new Point(M + 330, sRow); txTim.Width = 430; }
+            if (btTim != null) { btTim.Location = new Point(M + 790, sRow - 4); btTim.Size = new Size(170, 46); }
+
+            // --- Thẻ SỬA THÔNG TIN (cao cố định 440 -> không tràn đáy màn hình) ---
+            int editTop = searchTop + searchH + M;
+            int editH = 440;
+            The_Add(form, M, editTop, W - 2 * M, editH);
+            Muc_Add(form, "✏️   SỬA THÔNG TIN KHÁCH HÀNG", M, editTop, W - 2 * M);
+
+            int fx = M + 60;              // nhãn
+            int tx = fx + 220;           // ô nhập
+            int txW = 430;
+            int rowTop = editTop + 72;
+            int rstep = 56;              // 5 hàng khít, không tràn
+
+            // 5 hàng: Tên / CCCD / SĐT / Giới Tính (radio) / Quốc Tịch
+            string[] lbls = { "Ten_Khach_Hang", "CCCD", "So_Dien_Thoai", "Gioi_Tinh", "Quoc_Tich" };
+            string[] inps = { "Text_Box_Ten_Khach_Hang", "Text_Box_CCCD", "Text_Box_So_Dien_Thoai", null, "Text_Box_Quoc_Tich" };
+            for (int i = 0; i < 5; i++) {
+                int y = rowTop + i * rstep;
+                var lb = Tim(form, lbls[i]);
+                if (lb != null) { lb.AutoSize = true; lb.Font = new Font("Segoe UI", 13F, FontStyle.Bold); lb.Location = new Point(fx, y + 4); }
+                if (inps[i] != null) {
+                    var t = Tim(form, inps[i]);
+                    if (t != null) { t.Font = new Font("Segoe UI", 14F); t.Location = new Point(tx, y); t.Width = txW; }
+                }
+            }
+            // Giới tính: 2 radio ở hàng index 3
+            int gy = rowTop + 3 * rstep;
+            var rNam = Tim(form, "Radio_Nam");
+            var rNu = Tim(form, "Radio_Nu");
+            if (rNam != null) { rNam.AutoSize = true; rNam.Font = new Font("Segoe UI", 13F); rNam.Location = new Point(tx, gy + 2); }
+            if (rNu != null) { rNu.AutoSize = true; rNu.Font = new Font("Segoe UI", 13F); rNu.Location = new Point(tx + 140, gy + 2); }
+
+            // Nút Sửa: to, canh phải giữa thẻ -> lấp khoảng trống bên phải
+            var btSua = Tim(form, "Btt_Sua");
+            if (btSua != null) {
+                btSua.Size = new Size(300, 90);
+                btSua.Location = new Point(W - M - 80 - 300, editTop + editH / 2 - 45);
+                btSua.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
             }
         }
 
