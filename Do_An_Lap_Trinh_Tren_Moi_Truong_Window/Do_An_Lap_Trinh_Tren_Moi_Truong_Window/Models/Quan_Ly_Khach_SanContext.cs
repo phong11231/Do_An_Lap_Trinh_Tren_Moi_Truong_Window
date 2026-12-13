@@ -202,7 +202,6 @@ public partial class Quan_Ly_Khach_SanContext : DbContext
             entity.Property(e => e.So_Dien_Thoai_Nhan_Vien).HasMaxLength(50);
             entity.Property(e => e.Gioi_Tinh_Nhan_Vien).HasMaxLength(50);
             entity.Property(e => e.Trang_Thai).HasMaxLength(20);
-            entity.Property(e => e.Tai_Khoan).HasMaxLength(50);
             entity.Property(e => e.Mat_Khau).HasMaxLength(50);
         });
 

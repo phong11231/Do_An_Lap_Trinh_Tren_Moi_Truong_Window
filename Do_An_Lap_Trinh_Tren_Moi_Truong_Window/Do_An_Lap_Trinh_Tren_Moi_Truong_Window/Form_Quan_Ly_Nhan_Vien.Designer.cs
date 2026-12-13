@@ -33,7 +33,6 @@
             Ten_Nhan_Vien = new Label();
             CCCD = new Label();
             So_Dien_Thoai = new Label();
-            Gioi_Tinh = new Label();
             Chuc_Vu = new Label();
             Text_Box_Ma_Nhan_Vien = new TextBox();
             Text_Box_Ten_Nhan_Vien = new TextBox();
@@ -43,6 +42,12 @@
             Radio_Nam = new RadioButton();
             Combo_Box_Chuc_Vu = new ComboBox();
             Btt_Search = new Button();
+            Mat_Khau = new Label();
+            Text_Box_Mat_Khau = new TextBox();
+            Btt_Doi_Thong_Tin = new Button();
+            Gioi_Tinh = new Label();
+            Trang_Thai = new Label();
+            Combo_Box_Trang_Thai = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)Data_Grid_View).BeginInit();
             SuspendLayout();
             // 
@@ -64,6 +69,7 @@
             Data_Grid_View.RowHeadersWidth = 51;
             Data_Grid_View.Size = new Size(966, 188);
             Data_Grid_View.TabIndex = 1;
+            Data_Grid_View.CellClick += Data_Grid_ViewCellClick;
             // 
             // Ma_Nhan_Vien
             // 
@@ -100,15 +106,6 @@
             So_Dien_Thoai.Size = new Size(102, 20);
             So_Dien_Thoai.TabIndex = 5;
             So_Dien_Thoai.Text = "Số Điện Thoại";
-            // 
-            // Gioi_Tinh
-            // 
-            Gioi_Tinh.AutoSize = true;
-            Gioi_Tinh.Location = new Point(50, 442);
-            Gioi_Tinh.Name = "Gioi_Tinh";
-            Gioi_Tinh.Size = new Size(68, 20);
-            Gioi_Tinh.TabIndex = 6;
-            Gioi_Tinh.Text = "Giới Tính";
             // 
             // Chuc_Vu
             // 
@@ -185,12 +182,70 @@
             Btt_Search.TabIndex = 16;
             Btt_Search.Text = "Search";
             Btt_Search.UseVisualStyleBackColor = true;
+            Btt_Search.Click += Btt_Search_Click;
+            // 
+            // Mat_Khau
+            // 
+            Mat_Khau.AutoSize = true;
+            Mat_Khau.Location = new Point(477, 305);
+            Mat_Khau.Name = "Mat_Khau";
+            Mat_Khau.Size = new Size(105, 20);
+            Mat_Khau.TabIndex = 17;
+            Mat_Khau.Text = "Mật Khẩu Mới:";
+            // 
+            // Text_Box_Mat_Khau
+            // 
+            Text_Box_Mat_Khau.Location = new Point(588, 298);
+            Text_Box_Mat_Khau.Name = "Text_Box_Mat_Khau";
+            Text_Box_Mat_Khau.Size = new Size(125, 27);
+            Text_Box_Mat_Khau.TabIndex = 18;
+            // 
+            // Btt_Doi_Thong_Tin
+            // 
+            Btt_Doi_Thong_Tin.Location = new Point(607, 464);
+            Btt_Doi_Thong_Tin.Name = "Btt_Doi_Thong_Tin";
+            Btt_Doi_Thong_Tin.Size = new Size(94, 29);
+            Btt_Doi_Thong_Tin.TabIndex = 19;
+            Btt_Doi_Thong_Tin.Text = "Đổi Thông Tin";
+            Btt_Doi_Thong_Tin.UseVisualStyleBackColor = true;
+            Btt_Doi_Thong_Tin.Click += Btt_Doi_Thong_Tin_Click;
+            // 
+            // Gioi_Tinh
+            // 
+            Gioi_Tinh.AutoSize = true;
+            Gioi_Tinh.Location = new Point(50, 442);
+            Gioi_Tinh.Name = "Gioi_Tinh";
+            Gioi_Tinh.Size = new Size(68, 20);
+            Gioi_Tinh.TabIndex = 6;
+            Gioi_Tinh.Text = "Giới Tính";
+            // 
+            // Trang_Thai
+            // 
+            Trang_Thai.AutoSize = true;
+            Trang_Thai.Location = new Point(477, 372);
+            Trang_Thai.Name = "Trang_Thai";
+            Trang_Thai.Size = new Size(78, 20);
+            Trang_Thai.TabIndex = 20;
+            Trang_Thai.Text = "Trạng Thái";
+            // 
+            // Combo_Box_Trang_Thai
+            // 
+            Combo_Box_Trang_Thai.FormattingEnabled = true;
+            Combo_Box_Trang_Thai.Location = new Point(588, 364);
+            Combo_Box_Trang_Thai.Name = "Combo_Box_Trang_Thai";
+            Combo_Box_Trang_Thai.Size = new Size(151, 28);
+            Combo_Box_Trang_Thai.TabIndex = 21;
             // 
             // Form_Quan_Ly_Nhan_Vien
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1018, 579);
+            Controls.Add(Combo_Box_Trang_Thai);
+            Controls.Add(Trang_Thai);
+            Controls.Add(Btt_Doi_Thong_Tin);
+            Controls.Add(Text_Box_Mat_Khau);
+            Controls.Add(Mat_Khau);
             Controls.Add(Btt_Search);
             Controls.Add(Combo_Box_Chuc_Vu);
             Controls.Add(Radio_Nam);
@@ -223,7 +278,6 @@
         private Label Ten_Nhan_Vien;
         private Label CCCD;
         private Label So_Dien_Thoai;
-        private Label Gioi_Tinh;
         private Label Chuc_Vu;
         private TextBox Text_Box_Ma_Nhan_Vien;
         private TextBox Text_Box_Ten_Nhan_Vien;
@@ -233,5 +287,11 @@
         private ComboBox Combo_Box_Chuc_Vu;
         private RadioButton Radio_Nu;
         private Button Btt_Search;
+        private Label Mat_Khau;
+        private TextBox Text_Box_Mat_Khau;
+        private Button Btt_Doi_Thong_Tin;
+        private Label Gioi_Tinh;
+        private Label Trang_Thai;
+        private ComboBox Combo_Box_Trang_Thai;
     }
 }
