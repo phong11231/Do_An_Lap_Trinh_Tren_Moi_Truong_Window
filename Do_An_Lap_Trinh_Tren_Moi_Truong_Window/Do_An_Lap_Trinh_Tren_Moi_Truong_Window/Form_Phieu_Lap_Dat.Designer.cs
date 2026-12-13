@@ -42,6 +42,9 @@
             Text_Box_So_Luong = new TextBox();
             Text_Box_Tien_Nghi_Da_Chon = new TextBox();
             Xoa_Tien_Nghi_Da_Chon = new Button();
+            Hanh_Dong_T = new Label();
+            Radio_Lap = new RadioButton();
+            Radio_Go = new RadioButton();
             SuspendLayout();
             // 
             // Title
@@ -176,11 +179,45 @@
             Xoa_Tien_Nghi_Da_Chon.UseVisualStyleBackColor = true;
             Xoa_Tien_Nghi_Da_Chon.Click += Xoa_Tien_Nghi_Da_Chon_Click;
             // 
+            // Hanh_Dong_T
+            // 
+            Hanh_Dong_T.AutoSize = true;
+            Hanh_Dong_T.Location = new Point(81, 489);
+            Hanh_Dong_T.Name = "Hanh_Dong_T";
+            Hanh_Dong_T.Size = new Size(101, 20);
+            Hanh_Dong_T.TabIndex = 16;
+            Hanh_Dong_T.Text = "Hanh_Dong_T";
+            // 
+            // Radio_Lap
+            // 
+            Radio_Lap.AutoSize = true;
+            Radio_Lap.Location = new Point(249, 485);
+            Radio_Lap.Name = "Radio_Lap";
+            Radio_Lap.Size = new Size(54, 24);
+            Radio_Lap.TabIndex = 17;
+            Radio_Lap.TabStop = true;
+            Radio_Lap.Text = "Lắp";
+            Radio_Lap.UseVisualStyleBackColor = true;
+            // 
+            // Radio_Go
+            // 
+            Radio_Go.AutoSize = true;
+            Radio_Go.Location = new Point(397, 485);
+            Radio_Go.Name = "Radio_Go";
+            Radio_Go.Size = new Size(49, 24);
+            Radio_Go.TabIndex = 18;
+            Radio_Go.TabStop = true;
+            Radio_Go.Text = "Gỡ";
+            Radio_Go.UseVisualStyleBackColor = true;
+            // 
             // Form_Phieu_Lap_Dat
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1132, 626);
+            Controls.Add(Radio_Go);
+            Controls.Add(Radio_Lap);
+            Controls.Add(Hanh_Dong_T);
             Controls.Add(Xoa_Tien_Nghi_Da_Chon);
             Controls.Add(Text_Box_Tien_Nghi_Da_Chon);
             Controls.Add(Text_Box_So_Luong);
@@ -220,5 +257,8 @@
         private TextBox Text_Box_So_Luong;
         private TextBox Text_Box_Tien_Nghi_Da_Chon;
         private Button Xoa_Tien_Nghi_Da_Chon;
+        private Label Hanh_Dong_T;
+        private RadioButton Radio_Lap;
+        private RadioButton Radio_Go;
     }
 }

@@ -201,6 +201,9 @@ public partial class Quan_Ly_Khach_SanContext : DbContext
             entity.Property(e => e.Ten_Nhan_Vien).HasMaxLength(50);
             entity.Property(e => e.So_Dien_Thoai_Nhan_Vien).HasMaxLength(50);
             entity.Property(e => e.Gioi_Tinh_Nhan_Vien).HasMaxLength(50);
+            entity.Property(e => e.Trang_Thai).HasMaxLength(20);
+            entity.Property(e => e.Tai_Khoan).HasMaxLength(50);
+            entity.Property(e => e.Mat_Khau).HasMaxLength(50);
         });
 
         modelBuilder.Entity<Phieu_Dat_Phong>(entity =>
@@ -248,6 +251,7 @@ public partial class Quan_Ly_Khach_SanContext : DbContext
             entity.Property(e => e.Ma_Phieu_Lap_Dat).HasMaxLength(50);
             entity.Property(e => e.Ma_Nhan_Vien).HasMaxLength(50);
             entity.Property(e => e.Ma_Phong).HasMaxLength(50);
+            entity.Property(e => e.Hanh_Dong).HasMaxLength(10);
 
             entity.HasOne(d => d.Ma_Nhan_VienNavigation).WithMany(p => p.Phieu_Lap_Dats)
                 .HasForeignKey(d => d.Ma_Nhan_Vien)

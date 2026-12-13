@@ -17,6 +17,12 @@ public partial class Nhan_Vien
 
     public string? Gioi_Tinh_Nhan_Vien { get; set; }
 
+    public string? Trang_Thai { get; set; }
+
+    public string? Tai_Khoan { get; set; }
+
+    public string? Mat_Khau { get; set; }
+
     public virtual ICollection<Hoa_Don> Hoa_Dons { get; set; } = new List<Hoa_Don>();
 
     public virtual ICollection<Phieu_Dat_Phong> Phieu_Dat_Phongs { get; set; } = new List<Phieu_Dat_Phong>();

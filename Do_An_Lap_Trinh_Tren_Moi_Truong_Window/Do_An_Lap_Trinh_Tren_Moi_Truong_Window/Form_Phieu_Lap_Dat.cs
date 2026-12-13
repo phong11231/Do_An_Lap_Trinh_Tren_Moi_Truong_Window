@@ -18,8 +18,10 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
 
         private void Truyen_Db(Quan_Ly_Khach_SanContext db) {
 
-            Combo_Box_Tien_Nghi.DataSource = db.Tien_Nghis.Where(s => s.Tinh_Trang_Lap_Dat != "Đã lắp đặt")
-                .Select(s => s.Ten_Tien_Nghi).Distinct().ToList();
+            Combo_Box_Tien_Nghi.DataSource = db.Tien_Nghis
+                .Select(s => s.Ten_Tien_Nghi)
+                .Distinct()
+                .ToList();      
             //=================
             foreach (var i in db.Phongs.ToList()) {
                 if (!Combo_Box_Loai_Phong.Items.Contains(i.Loai_Phong))
@@ -31,6 +33,8 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
             using (var db = new Quan_Ly_Khach_SanContext()) {
                 Truyen_Db(db);
                 Giao_Dien.Ap_Dung(this);
+                Radio_Lap.Checked = true;
+                
 
             }
         }
@@ -56,6 +60,7 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
 
         private void Btt_Submit_Click(object sender, EventArgs e) {
             using (var db = new Quan_Ly_Khach_SanContext()) {
+                string hanh_dong = Radio_Lap.Checked ? "Lắp" : "Gỡ";
                 Btt_Them_Tien_Nghi_Click(sender, e);
                 if (list_tien_nghi.Count == 0) {
                     return;
@@ -67,15 +72,24 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                     db.Chi_Tiet_Phieu_Lap_Dats.Add(new Chi_Tiet_Phieu_Lap_Dat {
                         Ma_Phieu_Lap_Dat = ma_phieu,
                         Ma_Tien_Nghi = i.Key,
-                        Tinh_Trang = "Tốt"
+                        Tinh_Trang = hanh_dong == "Lắp" ? "Tốt" :
+                                        db.Chi_Tiet_Phieu_Lap_Dats
+                                            .Where(s => s.Ma_Tien_Nghi == i.Key
+                                                            && s.Ma_Phieu_Lap_DatNavigation.Hanh_Dong == "Lắp")
+                                            .OrderByDescending(s => s.Ma_Phieu_Lap_DatNavigation.Ngay_Lap_Dat)
+                                            .ThenByDescending(s => s.Ma_Phieu_Lap_Dat)
+                                            .Select(s => s.Tinh_Trang)
+                                            .FirstOrDefault() ?? "Tốt"
+
                     });
                     var tn = db.Tien_Nghis.First(s => s.Ma_Tien_Nghi == i.Key);
-                    tn.Tinh_Trang_Lap_Dat = "Đã lắp đặt";
+                    tn.Tinh_Trang_Lap_Dat = hanh_dong == "Lắp" ? "Đã lắp đặt" : "Chưa lắp đặt";
                 }
                 db.Phieu_Lap_Dats.Add(new Phieu_Lap_Dat {
                     Ma_Phieu_Lap_Dat = ma_phieu,
                     Ngay_Lap_Dat = DateOnly.FromDateTime(Date_Time_Ngay_Lap_Dat.Value),
                     Ma_Nhan_Vien = "NV01",
+                    Hanh_Dong = hanh_dong,
                     Ma_Phong = Combo_Box_Ma_Phong.SelectedItem.ToString()
                 });
                 db.SaveChanges();
@@ -116,20 +130,40 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                 if (!Check_Null(db))
                     return;
                 string ten_tn = Combo_Box_Tien_Nghi.SelectedItem.ToString();
-                int so_luong = int.Parse(Text_Box_So_Luong.Text);
-                var list_tn = db.Tien_Nghis.Where(s => s.Ten_Tien_Nghi == ten_tn && s.Tinh_Trang_Lap_Dat != "Đã lắp đặt").ToList()
-                    .Where(s => !list_tien_nghi.ContainsKey(s.Ma_Tien_Nghi)).ToList();
+                int so_luong = int.Parse(Text_Box_So_Luong.Text.Trim());
+                //var list_tn = db.Tien_Nghis.Where(s => 
+                //s.Ten_Tien_Nghi == ten_tn && s.Tinh_Trang_Lap_Dat != "Đã lắp đặt").ToList()
+                //    .Where(s => !list_tien_nghi.ContainsKey(s.Ma_Tien_Nghi)).ToList();
+
+                List<Tien_Nghi> list_tn;
+                if(Radio_Lap.Checked) {
+                    list_tn = db.Tien_Nghis
+                        .Where(s => s.Ten_Tien_Nghi == ten_tn && s.Tinh_Trang_Lap_Dat != "Đã lắp đặt")
+                        .ToList()
+                        .Where(s => !list_tien_nghi.ContainsKey(s.Ma_Tien_Nghi))
+                        .ToList();
+                }   else {
+                    string phong = Combo_Box_Ma_Phong.Text.Trim();
+                    list_tn = db.Chi_Tiet_Phieu_Lap_Dats
+                        .Where(s => s.Ma_Phieu_Lap_DatNavigation.Ma_Phong == phong
+                            && s.Ma_Phieu_Lap_DatNavigation.Hanh_Dong == "Lắp"
+                            && s.Ma_Tien_NghiNavigation.Tinh_Trang_Lap_Dat == "Đã lắp đặt"
+                            && s.Ma_Tien_NghiNavigation.Ten_Tien_Nghi == ten_tn)
+                        .Select(s => s.Ma_Tien_NghiNavigation)
+                        .ToList()
+                        .Where(s => !list_tien_nghi.ContainsKey(s.Ma_Tien_Nghi))
+                        .ToList();            
+                }
 
                 if (list_tn.Count < so_luong) {
-                    MessageBox.Show($"Khong du so luong {ten_tn} trong kho", "Thong bao",
+                    string thong_bao = Radio_Lap.Checked ? 
+                        "Không đủ số lượng trong kho" : "Phòng không đủ tiện nghi này";
+                    MessageBox.Show($"{thong_bao}", "Thong bao",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
                 for (int i = 0; i < so_luong; i++) {
-                    var tn = list_tn.First(s => s.Ten_Tien_Nghi == ten_tn && s.Tinh_Trang_Lap_Dat != "Đã lắp đặt");
-                    string ma_tn = tn.Ma_Tien_Nghi;
-                    list_tien_nghi[ma_tn] = ten_tn;
-                    tn.Tinh_Trang_Lap_Dat = "Đã lắp đặt";
+                    list_tien_nghi[list_tn[i].Ma_Tien_Nghi] = ten_tn;
                 }
                 Text_Box_Tien_Nghi_Da_Chon.Clear();
                 var str_b = new StringBuilder();

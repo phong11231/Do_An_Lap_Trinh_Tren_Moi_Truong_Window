@@ -13,6 +13,8 @@ public partial class Phieu_Lap_Dat
 
     public string? Ma_Phong { get; set; }
 
+    public string? Hanh_Dong { get; set; }
+
     public virtual ICollection<Chi_Tiet_Phieu_Lap_Dat> Chi_Tiet_Phieu_Lap_Dats { get; set; } = new List<Chi_Tiet_Phieu_Lap_Dat>();
 
     public virtual Nhan_Vien? Ma_Nhan_VienNavigation { get; set; }

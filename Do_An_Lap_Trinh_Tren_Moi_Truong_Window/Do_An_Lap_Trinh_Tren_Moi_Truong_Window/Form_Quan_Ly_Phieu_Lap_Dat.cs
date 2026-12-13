@@ -28,8 +28,11 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
                     Ngay_Lap_Dat = s.Ngay_Lap_Dat,
                     Ma_Nhan_Vien = s.Ma_Nhan_Vien,
                     Ma_Phong = s.Ma_Phong,
+                    Hanh_Dong = s.Hanh_Dong,
                     Tien_Nghi = string.Join(", ",
-                    s.Chi_Tiet_Phieu_Lap_Dats.GroupBy(ct => ct.Ma_Tien_NghiNavigation.Ten_Tien_Nghi).Select(n => n.Key + " [x" + n.Count() + "]"))
+                    s.Chi_Tiet_Phieu_Lap_Dats
+                    .GroupBy(ct => ct.Ma_Tien_NghiNavigation.Ten_Tien_Nghi)
+                    .Select(n => n.Key + " [x" + n.Count() + "]"))
 
                 }).ToList();
             } else if (dieu_kien == "Ma_Phong") {
@@ -39,8 +42,11 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
                     Ngay_Lap_Dat = s.Ngay_Lap_Dat,
                     Ma_Nhan_Vien = s.Ma_Nhan_Vien,
                     Ma_Phong = s.Ma_Phong,
+                    Hanh_Dong = s.Hanh_Dong,
                     Tien_Nghi = string.Join(", ",
-                    s.Chi_Tiet_Phieu_Lap_Dats.GroupBy(ct => ct.Ma_Tien_NghiNavigation.Ten_Tien_Nghi).Select(n => n.Key + " [x" + n.Count() + "]"))
+                    s.Chi_Tiet_Phieu_Lap_Dats
+                    .GroupBy(ct => ct.Ma_Tien_NghiNavigation.Ten_Tien_Nghi)
+                    .Select(n => n.Key + " [x" + n.Count() + "]"))
 
                 }).ToList();
             } else if (dieu_kien == "Ma_Nhan_Vien") {
@@ -50,8 +56,11 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
                     Ngay_Lap_Dat = s.Ngay_Lap_Dat,
                     Ma_Nhan_Vien = s.Ma_Nhan_Vien,
                     Ma_Phong = s.Ma_Phong,
+                    Hanh_Dong = s.Hanh_Dong,
                     Tien_Nghi = string.Join(", ",
-                    s.Chi_Tiet_Phieu_Lap_Dats.GroupBy(ct => ct.Ma_Tien_NghiNavigation.Ten_Tien_Nghi).Select(n => n.Key + " [x" + n.Count() + "]"))
+                    s.Chi_Tiet_Phieu_Lap_Dats
+                    .GroupBy(ct => ct.Ma_Tien_NghiNavigation.Ten_Tien_Nghi)
+                    .Select(n => n.Key + " [x" + n.Count() + "]"))
 
                 }).ToList();
             } else if (dieu_kien == "Ma_Phieu") {
@@ -61,8 +70,11 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
                     Ngay_Lap_Dat = s.Ngay_Lap_Dat,
                     Ma_Nhan_Vien = s.Ma_Nhan_Vien,
                     Ma_Phong = s.Ma_Phong,
+                    Hanh_Dong = s.Hanh_Dong,
                     Tien_Nghi = string.Join(", ",
-                    s.Chi_Tiet_Phieu_Lap_Dats.GroupBy(ct => ct.Ma_Tien_NghiNavigation.Ten_Tien_Nghi).Select(n => n.Key + " [x" + n.Count() + "]"))
+                    s.Chi_Tiet_Phieu_Lap_Dats
+                    .GroupBy(ct => ct.Ma_Tien_NghiNavigation.Ten_Tien_Nghi)
+                    .Select(n => n.Key + " [x" + n.Count() + "]"))
 
                 }).ToList();
             } else {
@@ -72,8 +84,11 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window
                     Ngay_Lap_Dat = s.Ngay_Lap_Dat,
                     Ma_Nhan_Vien = s.Ma_Nhan_Vien,
                     Ma_Phong = s.Ma_Phong,
+                    Hanh_Dong = s.Hanh_Dong,
                     Tien_Nghi = string.Join(", ",
-                    s.Chi_Tiet_Phieu_Lap_Dats.GroupBy(ct => ct.Ma_Tien_NghiNavigation.Ten_Tien_Nghi).Select(n => n.Key + " [x" + n.Count() + "]"))
+                    s.Chi_Tiet_Phieu_Lap_Dats
+                    .GroupBy(ct => ct.Ma_Tien_NghiNavigation.Ten_Tien_Nghi)
+                    .Select(n => n.Key + " [x" + n.Count() + "]"))
 
                 }).ToList();
             }

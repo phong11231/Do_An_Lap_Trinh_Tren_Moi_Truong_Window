@@ -23,6 +23,12 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                 case "Form_Hoa_Don":                 Hoa_Don(form);           return true;
                 case "Form_Quan_Ly_Hoa_Don":         Quan_Ly_Hoa_Don(form);   return true;
                 case "Form_Quan_Ly_Khach_Hang":      Quan_Ly_Khach_Hang(form); return true;
+                case "Form_Quan_Ly_Phong":           Quan_Ly_Phong(form);     return true;
+                case "Tao_Phong":                    Tao_Phong(form);         return true;
+                case "Form_Quan_Ly_Tien_Nghi":       Quan_Ly_Tien_Nghi(form); return true;
+                case "Form_Them_Tien_Nghi":          Them_Tien_Nghi(form);    return true;
+                case "Form_Quan_Ly_Khu_Vuc":         Quan_Ly_Khu_Vuc(form);   return true;
+                case "Form_Thong_Ke":                Thong_Ke(form);          return true;
                 default: return false;
             }
         }
@@ -283,7 +289,7 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
         // ================= FORM TẠO PHIẾU LẮP ĐẶT =================
         private static void Tao_Phieu_Lap_Dat(Form form) {
             form.Text = "Tạo Phiếu Lắp Đặt";
-            form.ClientSize = new Size(1200, 840);     // phóng to: 2 cột
+            form.ClientSize = new Size(1200, 900);     // phóng to: 2 cột (thêm hàng Hành Động)
             Can_Giua(form);
             int M = 28, W = form.ClientSize.Width, H = form.ClientSize.Height;
 
@@ -300,16 +306,31 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
             Muc_Add(form, "📋   THÔNG TIN LẮP ĐẶT", lX, topY, cardW);
             Muc_Add(form, "🧾   TIỆN NGHI ĐÃ CHỌN", rX, topY, cardW);
 
-            // --- Cột trái: 5 ô nhập + nút Thêm ---
+            // --- Cột trái: hàng Hành Động (radio) + 5 ô nhập + nút Thêm ---
             int lix = lX + 36, iw = cardW - 72;
             int top = topY + 80;
-            double step = (cardH - 80 - 90) / 5.0;     // 5 hàng, chừa chỗ nút Thêm cuối card
+            double step = (cardH - 80 - 90) / 6.0;     // 6 hàng (thêm Hành Động), chừa chỗ nút Thêm cuối card
 
-            int y = top + (int)(0 * step); O(form, "Loai_Phong",   "Combo_Box_Loai_Phong",   lix, y, iw);
-            y = top + (int)(1 * step);     O(form, "Ma_Phong",     "Combo_Box_Ma_Phong",     lix, y, iw);
-            y = top + (int)(2 * step);     O(form, "Tien_Nghi",    "Combo_Box_Tien_Nghi",    lix, y, iw);
-            y = top + (int)(3 * step);     O(form, "So_Luong",     "Text_Box_So_Luong",      lix, y, iw);
-            y = top + (int)(4 * step);     O(form, "Ngay_Lap_Dat", "Date_Time_Ngay_Lap_Dat", lix, y, iw);
+            // Hàng 0: Hành Động — tái dùng label "Hanh_Dong_T" có sẵn trong Designer + 2 radio ngang
+            int y = top + (int)(0 * step);
+            if (Tim(form, "Hanh_Dong_T") is Label lblHD) {
+                lblHD.Text = "Hành động:";
+                lblHD.AutoSize = true;
+                lblHD.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+                lblHD.ForeColor = Giao_Dien.Navy;
+                lblHD.BackColor = Giao_Dien.Trang;
+                lblHD.Location = new Point(lix, y + 6);
+                lblHD.Tag = SKIP;
+                lblHD.BringToFront();
+            }
+            if (Tim(form, "Radio_Lap") is RadioButton rLap) { rLap.AutoSize = true; rLap.Font = new Font("Segoe UI", 14F); rLap.BackColor = Giao_Dien.Trang; rLap.Location = new Point(lix + 180, y + 4); }
+            if (Tim(form, "Radio_Go")  is RadioButton rGo)  { rGo.AutoSize = true;  rGo.Font = new Font("Segoe UI", 14F);  rGo.BackColor = Giao_Dien.Trang;  rGo.Location = new Point(lix + 310, y + 4); }
+
+            y = top + (int)(1 * step); O(form, "Loai_Phong",   "Combo_Box_Loai_Phong",   lix, y, iw);
+            y = top + (int)(2 * step); O(form, "Ma_Phong",     "Combo_Box_Ma_Phong",     lix, y, iw);
+            y = top + (int)(3 * step); O(form, "Tien_Nghi",    "Combo_Box_Tien_Nghi",    lix, y, iw);
+            y = top + (int)(4 * step); O(form, "So_Luong",     "Text_Box_So_Luong",      lix, y, iw);
+            y = top + (int)(5 * step); O(form, "Ngay_Lap_Dat", "Date_Time_Ngay_Lap_Dat", lix, y, iw);
 
             var them = Tim(form, "Btt_Them_Tien_Nghi");
             if (them != null) { them.Size = new Size(iw, 52); them.Location = new Point(lix, topY + cardH - 68); }
@@ -405,6 +426,23 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
             var xoa = Tim(form, "Btt_Xoa");
             if (tao != null) { tao.Location = new Point(bx, rowTop);       tao.Size = new Size(colButW, 100); }
             if (xoa != null) { xoa.Location = new Point(bx, rowTop + 124); xoa.Size = new Size(colButW, 100); }  // tên chứa "Xoa" -> tự đỏ
+        }
+
+        // Co chiều cao grid về ĐÚNG bội số hàng (đo chiều cao hàng + header THẬT lúc Shown,
+        // sau khi To_Mau đã chạy) -> hàng cuối không bị cắt nửa. Có thể hở 1 chút ở đáy (chấp nhận).
+        private static void Snap_Grid(Form form, DataGridView g) {
+            form.Shown += (s, e) => {
+                if (g.IsDisposed) return;
+                int rH = 46, hH = 56, stride = rH + 1;   // 1px cho đường kẻ ngang giữa hàng
+                // ép cứng chiều cao hàng + header để tính chính xác (chạy sau To_Mau)
+                g.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
+                g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+                g.ColumnHeadersHeight = hH;
+                g.RowTemplate.Height = rH;
+                foreach (DataGridViewRow r in g.Rows) r.Height = rH;
+                int rows = Math.Max(1, (g.Height - hH) / stride);   // số hàng vừa khít
+                g.Height = hH + rows * stride;                       // co grid -> không ló hàng kế
+            };
         }
 
         // Cột chứa "Tien_Nghi" (Tien_Nghi / Cac_Tien_Nghi_Hong) nội dung dài -> cho rộng gấp ~3 cột khác
@@ -713,6 +751,334 @@ namespace Do_An_Lap_Trinh_Tren_Moi_Truong_Window {
                 list.Tag = SKIP;
                 list.BackColor = Giao_Dien.Trang;
                 list.BorderStyle = BorderStyle.FixedSingle;
+            }
+        }
+
+        // ================= FORM QUẢN LÝ PHÒNG (Lọc + Xem + Thêm + Sửa giá/số người) =================
+        private static void Quan_Ly_Phong(Form form) {
+            form.Text = "Quản Lý Phòng";
+            form.WindowState = FormWindowState.Maximized;
+            int M = 24, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            Tieu_De_Bang(form, "Title", 70);
+            int topY = 70 + M;
+
+            int filterH = 310, editH = 150;
+            int botH = filterH + M + editH;
+            int gridH = Math.Max(200, H - topY - botH - M * 2);
+
+            // Bảng phòng ở trên, cột trải đều kín ngang
+            if (Tim(form, "Data_Grid_View") is DataGridView grid) {
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                grid.ReadOnly = true;
+                grid.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                grid.Location = new Point(M, topY);
+                grid.Size = new Size(W - M * 2, gridH);
+            }
+
+            // ===== Thẻ LỌC (6 điều kiện: 3 cột x 2 hàng) =====
+            int fTop = topY + gridH + M;
+            The_Add(form, M, fTop, W - 2 * M, filterH);
+            Muc_Add(form, "🔍   LỌC PHÒNG", M, fTop, W - 2 * M);
+
+            int innerL = M + 40, innerR = W - M - 40, gap = 40;
+            int colW = (innerR - innerL - 2 * gap) / 3;
+            int c1 = innerL, c2 = c1 + colW + gap, c3 = c2 + colW + gap;
+            int r1 = fTop + 62, r2 = r1 + 96;
+
+            O(form, "Ma_Phong",          "Text_Box_Ma_Phong",          c1, r1, colW);
+            O(form, "Ma_Khu_Vuc",        "Text_Box_Ma_Khu_Vuc",        c2, r1, colW);
+            O(form, "Loai_Phong",        "Combo_Box_Loai_Phong",       c3, r1, colW);
+            O(form, "Don_Gia_Theo_Ngay", "Text_Box_Don_Gia_Theo_Ngay", c1, r2, colW);
+            O(form, "So_Nguoi_Toi_Da",   "Text_Box_So_Nguoi_Toi_Da",   c2, r2, colW);
+            // Trạng thái: nhãn + 2 radio nằm ngang
+            Nhan(form, "Trang_Thai", c3, r2);
+            if (Tim(form, "Radio_Da_Dat") is RadioButton rDat) { rDat.AutoSize = true; rDat.Font = new Font("Segoe UI", 14F); rDat.Location = new Point(c3, r2 + 46); }
+            if (Tim(form, "Radio_Trong") is RadioButton rTro) { rTro.AutoSize = true; rTro.Font = new Font("Segoe UI", 14F); rTro.Location = new Point(c3 + 150, r2 + 46); }
+
+            // Ô nhập + nhãn TO lên cho dễ nhìn, lấp chỗ trống
+            foreach (var n in new[] { "Text_Box_Ma_Phong", "Text_Box_Ma_Khu_Vuc", "Combo_Box_Loai_Phong", "Text_Box_Don_Gia_Theo_Ngay", "Text_Box_So_Nguoi_Toi_Da" }) {
+                var ctl = Tim(form, n); if (ctl != null) ctl.Font = new Font("Segoe UI", 15F);
+            }
+            foreach (var n in new[] { "Ma_Phong", "Ma_Khu_Vuc", "Loai_Phong", "Don_Gia_Theo_Ngay", "So_Nguoi_Toi_Da", "Trang_Thai" }) {
+                if (Tim(form, n) is Label lb) { lb.AutoSize = true; lb.Font = new Font("Segoe UI", 13F, FontStyle.Bold); }
+            }
+
+            // Nút Lọc + Tạo Phòng (góc phải dưới card)
+            int btnY = r2 + 96;
+            if (Tim(form, "Btt_Tao_Phong") is Button btTao) { btTao.Size = new Size(250, 58); btTao.Location = new Point(innerR - 250, btnY); }
+            if (Tim(form, "Btt_Search") is Button btSea) { btSea.Text = "🔍  Lọc"; btSea.Size = new Size(250, 58); btSea.Location = new Point(innerR - 250 - 270, btnY); }
+
+            // ===== Thẻ SỬA (chọn dòng rồi sửa giá / số người) =====
+            int eTop = fTop + filterH + M;
+            The_Add(form, M, eTop, W - 2 * M, editH);
+            Muc_Add(form, "✏️   SỬA GIÁ / SỐ NGƯỜI  (chọn dòng trên bảng rồi sửa)", M, eTop, W - 2 * M);
+
+            int ey = eTop + 82;                       // hàng ô nhập (chừa header)
+            int btnW2 = 300;
+            int btnX = W - M - 60 - btnW2;            // nút Sửa bên phải
+            int fieldL = M + 50, fieldR = btnX - 50;
+            int halfW = (fieldR - fieldL) / 2;
+            int lblGap = 250;                         // chừa đủ cho nhãn dài "Đơn giá theo ngày"
+            int boxW = Math.Max(200, halfW - lblGap - 20);
+            // Cặp 1: Đơn giá
+            if (Tim(form, "Sua_Gia_Theo_Ngay") is Label lg) { lg.AutoSize = true; lg.Font = new Font("Segoe UI", 13F, FontStyle.Bold); lg.Location = new Point(fieldL, ey + 8); }
+            if (Tim(form, "Text_Box_Sua_Don_Gia_Theo_Ngay") is TextBox tg) { tg.Font = new Font("Segoe UI", 16F); tg.Location = new Point(fieldL + lblGap, ey); tg.Width = boxW; }
+            // Cặp 2: Số người
+            if (Tim(form, "Sua_So_Nguoi") is Label ls) { ls.AutoSize = true; ls.Font = new Font("Segoe UI", 13F, FontStyle.Bold); ls.Location = new Point(fieldL + halfW, ey + 8); }
+            if (Tim(form, "Text_Box_Sua_So_Nguoi_Toi_Da") is TextBox ts) { ts.Font = new Font("Segoe UI", 16F); ts.Location = new Point(fieldL + halfW + lblGap, ey); ts.Width = boxW; }
+            // Nút Sửa: thẳng hàng với ô nhập (căn giữa theo chiều dọc)
+            if (Tim(form, "Btt_Sua") is Button btSua) {
+                btSua.Size = new Size(btnW2, 64);
+                btSua.Location = new Point(btnX, ey - 16);
+                btSua.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+            }
+        }
+
+        // ================= FORM TẠO PHÒNG (dialog nhỏ: chọn khu vực + nhập + Tạo) =================
+        private static void Tao_Phong(Form form) {
+            form.Text = "Tạo Phòng Mới";
+            form.ClientSize = new Size(760, 560);     // cao hơn -> 3 hàng giãn, nhãn không bị đè
+            Can_Giua(form);
+            int M = 28, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            Tieu_De_Bang(form, "Title", 64);
+            int topY = 64 + M;
+
+            int cardH = H - topY - M - 92;     // chừa chỗ nút Tạo
+            The_Add(form, M, topY, W - 2 * M, cardH);
+            Muc_Add(form, "🏨   TẠO PHÒNG MỚI", M, topY, W - 2 * M);
+
+            int lix = M + 48, iw = W - 2 * M - 96;
+            int top = topY + 84;
+            double step = (cardH - 84 - 30) / 3.0;    // 3 hàng dàn đều, cách xa
+            int y = top + (int)(0 * step); O(form, "Ma_Khu_Vuc",        "Combo_Box_Ma_Khu_Vuc",       lix, y, iw);
+            y = top + (int)(1 * step);     O(form, "Don_Gia_Theo_Ngay", "Text_Box_Don_Gia_Theo_Ngay", lix, y, iw);
+            y = top + (int)(2 * step);     O(form, "So_Nguoi_Toi_Da",   "Text_Box_So_Nguoi_Toi_Da",   lix, y, iw);
+
+            // Font to lên cho dễ nhìn
+            foreach (var n in new[] { "Combo_Box_Ma_Khu_Vuc", "Text_Box_Don_Gia_Theo_Ngay", "Text_Box_So_Nguoi_Toi_Da" }) {
+                var ctl = Tim(form, n); if (ctl != null) ctl.Font = new Font("Segoe UI", 15F);
+            }
+            foreach (var n in new[] { "Ma_Khu_Vuc", "Don_Gia_Theo_Ngay", "So_Nguoi_Toi_Da" }) {
+                if (Tim(form, n) is Label lb) { lb.AutoSize = true; lb.Font = new Font("Segoe UI", 13F, FontStyle.Bold); }
+            }
+
+            if (Tim(form, "Btt_Tao") is Button tao) {
+                tao.Size = new Size(360, 58);
+                tao.Location = new Point((W - 360) / 2, topY + cardH + 18);
+            }
+        }
+
+        // ================= FORM THÊM TIỆN NGHI (dialog nhỏ: Tên + Đơn giá + Lưu) =================
+        private static void Them_Tien_Nghi(Form form) {
+            form.Text = "Thêm Tiện Nghi";
+            form.ClientSize = new Size(720, 440);
+            Can_Giua(form);
+            int M = 28, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            Tieu_De_Bang(form, "Title", 64);
+            int topY = 64 + M;
+
+            int cardH = H - topY - M - 92;     // chừa chỗ nút Lưu
+            The_Add(form, M, topY, W - 2 * M, cardH);
+            Muc_Add(form, "🧾   THÊM TIỆN NGHI MỚI", M, topY, W - 2 * M);
+
+            int lix = M + 48, iw = W - 2 * M - 96;
+            int top = topY + 84;
+            double step = (cardH - 84 - 30) / 2.0;    // 2 hàng dàn đều
+            int y = top + (int)(0 * step); O(form, "Ten_Tien_Nghi",  "Text_Box_Ten_Tien_Nghi",  lix, y, iw);
+            y = top + (int)(1 * step);     O(form, "Don_Gia_Den_Bu", "Text_Box_Don_Gia_Den_Bu", lix, y, iw);
+
+            foreach (var n in new[] { "Text_Box_Ten_Tien_Nghi", "Text_Box_Don_Gia_Den_Bu" }) {
+                var ctl = Tim(form, n); if (ctl != null) ctl.Font = new Font("Segoe UI", 15F);
+            }
+            foreach (var n in new[] { "Ten_Tien_Nghi", "Don_Gia_Den_Bu" }) {
+                if (Tim(form, n) is Label lb) { lb.AutoSize = true; lb.Font = new Font("Segoe UI", 13F, FontStyle.Bold); }
+            }
+
+            if (Tim(form, "Btt_Submit") is Button sub) {
+                sub.Text = "Lưu tiện nghi";
+                sub.Size = new Size(360, 58);
+                sub.Location = new Point((W - 360) / 2, topY + cardH + 18);
+            }
+        }
+
+        // ================= FORM QUẢN LÝ TIỆN NGHI (Lọc + Đánh dấu Tốt/Hỏng + Sửa + Xóa) =================
+        private static void Quan_Ly_Tien_Nghi(Form form) {
+            form.Text = "Quản Lý Tiện Nghi";
+            form.WindowState = FormWindowState.Maximized;
+            int M = 24, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            Tieu_De_Bang(form, "Title", 70);
+            int topY = 70 + M;
+
+            int filterH = 300, editH = 150;
+            int botH = filterH + M + editH;
+            int gridH = Math.Max(200, H - topY - botH - M * 2);
+
+            // ===== Bảng tiện nghi ở trên =====
+            if (Tim(form, "Data_Grid_View") is DataGridView grid) {
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                grid.MultiSelect = true;                 // chọn nhiều dòng cho nút Tốt/Hỏng/Xóa
+                grid.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                grid.Location = new Point(M, topY);
+                grid.Size = new Size(W - M * 2, gridH);
+                Snap_Grid(form, grid);   // co về bội số hàng khi hiện -> khỏi cụt hàng cuối
+            }
+
+            // ===== Thẻ LỌC (trái) + THAO TÁC (cột nút phải) =====
+            int fTop = topY + gridH + M;
+            The_Add(form, M, fTop, W - 2 * M, filterH);
+
+            int colButW = 360;
+            int bx = W - M - 28 - colButW;               // cột nút bên phải
+
+            Muc_Add(form, "🔍   LỌC TIỆN NGHI", M, fTop, bx - M - 40);
+            Muc_Add(form, "⚙   THAO TÁC", bx, fTop, colButW);
+
+            // Lọc: 2 cột x 3 hàng (Mã | Tên / Đơn giá | Mã phòng / Trạng thái lắp đặt | Tìm)
+            int innerL = M + 40, gap = 40;
+            int colW = (bx - 56 - innerL - gap) / 2;
+            int c1 = innerL, c2 = c1 + colW + gap;
+            int r1 = fTop + 64, r2 = r1 + 80, r3 = r2 + 80;
+
+            O(form, "Ma_Tien_Nghi",          "Text_Box_Ma_Tien_Nghi",   c1, r1, colW);
+            O(form, "Ten_Tien_Nghi",         "Text_Box_Ten_Tien_Nghi",  c2, r1, colW);
+            O(form, "Don_Gia_Den_Bu_Toi_Da", "Text_Box_Don_Gia_Den_Bu", c1, r2, colW);
+            O(form, "Ma_Phong",              "Text_Box_Ma_Phong",       c2, r2, colW);
+
+            // Trạng thái lắp đặt: nhãn + 2 radio nằm ngang
+            Nhan(form, "Tinh_Trang_Lap_Dat", c1, r3 + 6);
+            if (Tim(form, "Tinh_Trang_Lap_Dat") is Label lTT) { lTT.Font = new Font("Segoe UI", 13F, FontStyle.Bold); }
+            if (Tim(form, "Radio_Da_Lap_Dat")   is RadioButton rD) { rD.AutoSize = true; rD.Font = new Font("Segoe UI", 13F); rD.Location = new Point(c1 + 220, r3 + 4); }
+            if (Tim(form, "Radio_Chua_Lap_Dat") is RadioButton rC) { rC.AutoSize = true; rC.Font = new Font("Segoe UI", 13F); rC.Location = new Point(c1 + 380, r3 + 4); }
+            // Nút Tìm (ô phải hàng 3)
+            if (Tim(form, "Btt_Search") is Button btS) { btS.Size = new Size(colW, 52); btS.Location = new Point(c2, r3); }
+
+            // Cột nút phải: Đánh dấu Tốt / Hỏng / Xóa / Tạo phiếu lắp đặt
+            int bH = 52, bgap = 12, byy = fTop + 64;
+            string[] actBtns = { "Btt_Danh_Dau_Tot", "Btt_Danh_Dau_Hong", "Btt_Xoa", "Btt_Tao_Phieu_Lap_Dat" };
+            for (int i = 0; i < actBtns.Length; i++) {
+                if (Tim(form, actBtns[i]) is Button b) {
+                    b.Location = new Point(bx, byy + i * (bH + bgap));
+                    b.Size = new Size(colButW, bH);
+                }
+            }
+
+            // ===== Thẻ SỬA (chọn dòng rồi sửa Tên / Đơn giá đền bù) =====
+            int eTop = fTop + filterH + M;
+            The_Add(form, M, eTop, W - 2 * M, editH);
+            Muc_Add(form, "✏️   SỬA TIỆN NGHI  (chọn dòng trên bảng rồi sửa)", M, eTop, W - 2 * M);
+
+            int btnW = 260, btnX = W - M - 60 - btnW;
+            int fL = M + 50, fR = btnX - 60, gap2 = 40;
+            int colW2 = (fR - fL - gap2) / 2;
+            int cc1 = fL, cc2 = cc1 + colW2 + gap2;
+            int ey = eTop + 56;                 // nhãn trên, O() tự đặt ô nhập ở y+40
+            O(form, "Ten_Tien_Nghi_Sua",  "Text_Box_Ten_Tien_Nghi_Sua", cc1, ey, colW2);
+            O(form, "Sua_Don_Gia_Den_Bu", "Text_Box_Sua",               cc2, ey, colW2);
+            foreach (var n in new[] { "Ten_Tien_Nghi_Sua", "Sua_Don_Gia_Den_Bu" }) {
+                if (Tim(form, n) is Label lb) { lb.AutoSize = true; lb.Font = new Font("Segoe UI", 13F, FontStyle.Bold); }
+            }
+            foreach (var n in new[] { "Text_Box_Ten_Tien_Nghi_Sua", "Text_Box_Sua" }) {
+                var ctl = Tim(form, n); if (ctl != null) ctl.Font = new Font("Segoe UI", 15F);
+            }
+            if (Tim(form, "Btt_Sua") is Button bSua) { bSua.Size = new Size(btnW, 60); bSua.Location = new Point(btnX, ey + 8); bSua.Font = new Font("Segoe UI", 15F, FontStyle.Bold); }
+        }
+
+        // ================= FORM QUẢN LÝ KHU VỰC (Xem + Thêm) =================
+        private static void Quan_Ly_Khu_Vuc(Form form) {
+            form.Text = "Quản Lý Khu Vực";
+            form.WindowState = FormWindowState.Maximized;
+            int M = 24, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            Tieu_De_Bang(form, "Title", 70);
+            int topY = 70 + M;
+
+            int addH = 150;
+            int gridH = Math.Max(240, H - topY - addH - M * 2);
+
+            // ===== Bảng khu vực ở trên (read-only) =====
+            if (Tim(form, "Data_Grid_View") is DataGridView grid) {
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                grid.ReadOnly = true;
+                grid.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                grid.Location = new Point(M, topY);
+                grid.Size = new Size(W - M * 2, gridH);
+                Snap_Grid(form, grid);   // co về bội số hàng khi hiện -> khỏi cụt hàng cuối
+            }
+
+            // ===== Thẻ THÊM KHU VỰC (Mã + Tên + nút Thêm) =====
+            int aTop = topY + gridH + M;
+            The_Add(form, M, aTop, W - 2 * M, addH);
+            Muc_Add(form, "➕   THÊM KHU VỰC", M, aTop, W - 2 * M);
+
+            int btnW = 260, btnX = W - M - 60 - btnW;
+            int fL = M + 50, fR = btnX - 60, gap = 40;
+            int colW = (fR - fL - gap) / 2;
+            int c1 = fL, c2 = c1 + colW + gap;
+            int ey = aTop + 56;                 // nhãn trên, O() đặt ô ở y+40
+            O(form, "Ma_Khu_Vuc",  "Text_Box_Ma_Khu_Vuc",  c1, ey, colW);
+            O(form, "Ten_Khu_Vuc", "Text_Box_Ten_Khu_Vuc", c2, ey, colW);
+            foreach (var n in new[] { "Ma_Khu_Vuc", "Ten_Khu_Vuc" }) {
+                if (Tim(form, n) is Label lb) { lb.AutoSize = true; lb.Font = new Font("Segoe UI", 13F, FontStyle.Bold); }
+            }
+            foreach (var n in new[] { "Text_Box_Ma_Khu_Vuc", "Text_Box_Ten_Khu_Vuc" }) {
+                var ctl = Tim(form, n); if (ctl != null) ctl.Font = new Font("Segoe UI", 15F);
+            }
+            if (Tim(form, "Btt_Them_Khu_Vuc") is Button bt) { bt.Size = new Size(btnW, 60); bt.Location = new Point(btnX, ey + 8); bt.Font = new Font("Segoe UI", 15F, FontStyle.Bold); }
+        }
+
+        // ================= FORM THỐNG KÊ (lọc theo ngày + 3 nút + bảng) =================
+        private static void Thong_Ke(Form form) {
+            form.Text = "Thống Kê Doanh Thu";
+            form.WindowState = FormWindowState.Maximized;
+            int M = 24, W = form.ClientSize.Width, H = form.ClientSize.Height;
+
+            Tieu_De_Bang(form, "Title", 70);
+            int topY = 70 + M;
+
+            // ===== Thẻ lọc ngày + 3 nút =====
+            int cardH = 170;
+            The_Add(form, M, topY, W - 2 * M, cardH);
+            Muc_Add(form, "🔎   LỌC THEO NGÀY & THỐNG KÊ", M, topY, W - 2 * M);
+
+            int dtW = 260, ey = topY + 56;     // nhãn trên, O() đặt ô ở y+40
+            if (Tim(form, "Day_Start") is Label ds) ds.Text = "Từ ngày";
+            if (Tim(form, "Day_End")   is Label de) de.Text = "Đến ngày";
+            O(form, "Day_Start", "Date_Time_Picker_Start", M + 50,            ey, dtW);
+            O(form, "Day_End",   "Date_Time_Picker_End",   M + 50 + dtW + 40, ey, dtW);
+            foreach (var n in new[] { "Day_Start", "Day_End" })
+                if (Tim(form, n) is Label lb) { lb.AutoSize = true; lb.Font = new Font("Segoe UI", 13F, FontStyle.Bold); }
+            foreach (var n in new[] { "Date_Time_Picker_Start", "Date_Time_Picker_End" })
+                if (Tim(form, n) is Control c) { c.Font = new Font("Segoe UI", 13F); c.Width = dtW; }
+
+            // 3 nút cùng hàng bên phải
+            int btnW = 210, btnH = 60, gap = 16;
+            int bx = W - M - 50 - (btnW * 3 + gap * 2), by = ey + 34;
+            string[] nut = { "Btt_Nhan_Vien", "Btt_Phong", "Btt_Khu_Vuc" };
+            for (int i = 0; i < nut.Length; i++)
+                if (Tim(form, nut[i]) is Button b) {
+                    b.Size = new Size(btnW, btnH);
+                    b.Location = new Point(bx + i * (btnW + gap), by);
+                    b.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
+                }
+
+            // ===== Bảng kết quả =====
+            int gTop = topY + cardH + M;
+            int gridH = Math.Max(240, H - gTop - M);
+            if (Tim(form, "Data_Grid_View") is DataGridView grid) {
+                grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+                grid.ReadOnly = true;
+                grid.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+                grid.Location = new Point(M, gTop);
+                grid.Size = new Size(W - 2 * M, gridH);
+                Snap_Grid(form, grid);
             }
         }
     }
